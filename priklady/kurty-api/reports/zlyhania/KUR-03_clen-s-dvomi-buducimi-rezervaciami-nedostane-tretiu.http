@@ -1,0 +1,95 @@
+# Scenár: Člen s dvomi budúcimi rezerváciami nedostane tretiu
+# Feature: features/rezervacie/vytvorenie.feature
+# Výsledok: FAILED – AssertionError [ERR_ASSERTION]: čakal som stav 422, prišiel 500 (POST /api/v1/rezervacie)
+
+### 1 – 2026-11-26T13:12:14.518Z
+POST https://api.kurty.example/test/api/v1/rezervacie
+Accept: application/json
+Authorization: Bearer ****
+Content-Type: application/json
+
+{
+  "kurtId": "K1",
+  "od": "2026-11-29T07:00:00+01:00",
+  "do": "2026-11-29T08:00:00+01:00",
+  "clenId": "clen-004"
+}
+
+HTTP/1.1 201 Created
+content-length: 214
+content-type: application/json
+date: Thu, 26 Nov 2026 13:12:14 GMT
+traceparent: 00-0b7d2e41c9f84a63b1e5d07a92c3f418-4e91a07b2c5d3f16-01
+
+{
+  "rezervaciaId": "RZ-20261126-0412",
+  "kurtId": "K1",
+  "clenId": "clen-004",
+  "od": "2026-11-29T07:00:00+01:00",
+  "do": "2026-11-29T08:00:00+01:00",
+  "stav": "POTVRDENA",
+  "cena": {
+    "suma": 12,
+    "mena": "EUR"
+  }
+}
+
+# trvanie: 143 ms
+### 2 – 2026-11-26T13:12:14.672Z
+POST https://api.kurty.example/test/api/v1/rezervacie
+Accept: application/json
+Authorization: Bearer ****
+Content-Type: application/json
+
+{
+  "kurtId": "K1",
+  "od": "2026-11-30T07:00:00+01:00",
+  "do": "2026-11-30T08:00:00+01:00",
+  "clenId": "clen-004"
+}
+
+HTTP/1.1 201 Created
+content-length: 214
+content-type: application/json
+date: Thu, 26 Nov 2026 13:12:14 GMT
+traceparent: 00-5ac19e0f3d6b4c27a8e2f1b9047d6c35-b20c6e8f1a3d5947-01
+
+{
+  "rezervaciaId": "RZ-20261126-0413",
+  "kurtId": "K1",
+  "clenId": "clen-004",
+  "od": "2026-11-30T07:00:00+01:00",
+  "do": "2026-11-30T08:00:00+01:00",
+  "stav": "POTVRDENA",
+  "cena": {
+    "suma": 12,
+    "mena": "EUR"
+  }
+}
+
+# trvanie: 131 ms
+### 3 – 2026-11-26T13:12:14.811Z
+POST https://api.kurty.example/test/api/v1/rezervacie
+Accept: application/json
+Authorization: Bearer ****
+Content-Type: application/json
+
+{
+  "kurtId": "K1",
+  "od": "2026-12-01T07:00:00+01:00",
+  "do": "2026-12-01T08:00:00+01:00",
+  "clenId": "clen-004"
+}
+
+HTTP/1.1 500 Internal Server Error
+content-length: 87
+content-type: application/json
+date: Thu, 26 Nov 2026 13:12:15 GMT
+traceparent: 00-3c9a4e1f7b2d48a09e6f1c2d5a7b8e90-5d2e8f1a9c3b4d70-01
+
+{
+  "kod": "INTERNA_CHYBA",
+  "sprava": "Neočakávaná chyba servera"
+}
+
+# trvanie: 212 ms

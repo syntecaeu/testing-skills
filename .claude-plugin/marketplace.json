@@ -1,0 +1,19 @@
+{
+  "name": "skilly-testera",
+  "owner": {
+    "name": "Správcovia skilly-testera"
+  },
+  "description": "Skilly pre AI agenta v testovaní softvéru: všeobecný plugin tester s návodom na vlastný plugin a hotový plugin tester-rest pre REST API. V projekte zapni len jeden z nich.",
+  "plugins": [
+    {
+      "name": "tester",
+      "source": "./plugins/tester",
+      "description": "Všeobecné skilly pre testera nezávislé od technológie: zavedenie projektu, pitva padnutého testu, hľadanie logov, nový test, nový bug s kontrolou duplicity, zbalenie dlhej session a návod, ako si z nich postaviť vlastný plugin."
+    },
+    {
+      "name": "tester-rest",
+      "source": "./plugins/tester-rest",
+      "description": "Skilly pre AI agenta v testovaní: REST API – integračné testy REST služieb (Cucumber, Loki, Jira Cloud, GitLab CI). Tie isté skilly ako tester s vrstvou REST a navyše stav CI."
+    }
+  ]
+}

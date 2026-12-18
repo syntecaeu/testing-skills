@@ -1,0 +1,122 @@
+openapi: 3.0.3
+info:
+  title: Rezervácie kurtov
+  version: 1.4.0
+  description: Kontrakt služby Rezervácie kurtov. Spravuje ho tím služby; zmeny cez merge request do tohto repa.
+servers:
+  - url: https://api.kurty.example/test
+    description: prostredie test
+paths:
+  /api/v1/rezervacie:
+    post:
+      summary: Vytvorí rezerváciu kurtu
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NovaRezervacia'
+      responses:
+        '201':
+          description: Rezervácia vytvorená
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Rezervacia'
+        '409':
+          description: Kurt je v danom čase obsadený
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Chyba'
+        '422':
+          description: Rezervácia porušuje pravidlo (limit, otvárací čas)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Chyba'
+  /api/v1/rezervacie/{rezervaciaId}:
+    parameters:
+      - name: rezervaciaId
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      summary: Vráti rezerváciu
+      responses:
+        '200':
+          description: Rezervácia
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Rezervacia'
+        '404':
+          description: Rezervácia neexistuje
+    delete:
+      summary: Zruší rezerváciu
+      responses:
+        '204':
+          description: Rezervácia zrušená
+        '404':
+          description: Rezervácia neexistuje
+components:
+  schemas:
+    NovaRezervacia:
+      type: object
+      required: [kurtId, od, do]
+      properties:
+        kurtId:
+          type: string
+        clenId:
+          type: string
+        hostId:
+          type: string
+        od:
+          type: string
+          format: date-time
+        do:
+          type: string
+          format: date-time
+    Rezervacia:
+      type: object
+      additionalProperties: false
+      required: [rezervaciaId, kurtId, od, do, stav, cena]
+      properties:
+        rezervaciaId:
+          type: string
+        kurtId:
+          type: string
+        clenId:
+          type: string
+        hostId:
+          type: string
+        od:
+          type: string
+          format: date-time
+        do:
+          type: string
+          format: date-time
+        stav:
+          type: string
+          enum: [POTVRDENA, ZRUSENA]
+        cena:
+          $ref: '#/components/schemas/Suma'
+        poplatok:
+          $ref: '#/components/schemas/Suma'
+    Suma:
+      type: object
+      required: [suma, mena]
+      properties:
+        suma:
+          type: number
+        mena:
+          type: string
+    Chyba:
+      type: object
+      required: [kod, sprava]
+      properties:
+        kod:
+          type: string
+        sprava:
+          type: string

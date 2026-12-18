@@ -1,0 +1,18 @@
+{
+  "name": "kurty-api-testy",
+  "version": "1.3.0",
+  "private": true,
+  "description": "Integračné testy REST API služby Rezervácie kurtov",
+  "scripts": {
+    "test": "cucumber-js",
+    "test:dry": "cucumber-js --dry-run"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^10.8.0",
+    "ajv": "^8.17.1",
+    "yaml": "^2.5.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

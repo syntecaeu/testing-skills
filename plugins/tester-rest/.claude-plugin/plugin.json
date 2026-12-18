@@ -1,0 +1,5 @@
+{
+  "name": "tester-rest",
+  "version": "0.2.0",
+  "description": "Skilly pre AI agenta v testovaní: REST API – integračné testy REST služieb (Cucumber, Loki, Jira Cloud, GitLab CI)."
+}

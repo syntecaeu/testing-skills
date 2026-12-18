@@ -1,0 +1,54 @@
+# Scenár: Zrušenie viac než 24 hodín pred začiatkom je bez poplatku
+# Feature: features/rezervacie/zrusenie.feature
+# Výsledok: FAILED – AssertionError [ERR_ASSERTION]: čakal som stav 204, prišiel 504 (DELETE /api/v1/rezervacie/RZ-20261126-0418)
+
+### 1 – 2026-11-26T13:12:16.092Z
+POST https://api.kurty.example/test/api/v1/rezervacie
+Accept: application/json
+Authorization: Bearer ****
+Content-Type: application/json
+
+{
+  "kurtId": "K2",
+  "od": "2026-11-29T18:00:00+01:00",
+  "do": "2026-11-29T19:00:00+01:00",
+  "clenId": "clen-006"
+}
+
+HTTP/1.1 201 Created
+content-length: 214
+content-type: application/json
+date: Thu, 26 Nov 2026 13:12:16 GMT
+traceparent: 00-7e1d4b0a2c9f46e8b3a5d1f0c6e2a947-c83f1e5a7d2b9046-01
+
+{
+  "rezervaciaId": "RZ-20261126-0418",
+  "kurtId": "K2",
+  "clenId": "clen-006",
+  "od": "2026-11-29T18:00:00+01:00",
+  "do": "2026-11-29T19:00:00+01:00",
+  "stav": "POTVRDENA",
+  "cena": {
+    "suma": 15,
+    "mena": "EUR"
+  }
+}
+
+# trvanie: 138 ms
+### 2 – 2026-11-26T13:12:16.241Z
+DELETE https://api.kurty.example/test/api/v1/rezervacie/RZ-20261126-0418
+Accept: application/json
+Authorization: Bearer ****
+
+HTTP/1.1 504 Gateway Timeout
+content-length: 45
+content-type: application/json
+date: Thu, 26 Nov 2026 13:12:36 GMT
+traceparent: 00-8f2b6c1d9e3a47b5a1c0d4e7f2b9a613-1a2b3c4d5e6f7081-01
+
+{
+  "chyba": "Gateway Timeout",
+  "zdroj": "brana"
+}
+
+# trvanie: 20004 ms

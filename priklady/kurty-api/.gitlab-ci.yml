@@ -1,0 +1,20 @@
+stages:
+  - test
+
+# KURTY_TOKEN je maskovaná premenná CI/CD v nastaveniach projektu, nie v tomto súbore.
+api-testy:
+  stage: test
+  image: node:20
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+  variables:
+    KURTY_URL: https://api.kurty.example/test
+  script:
+    - npm ci
+    - npx cucumber-js
+  artifacts:
+    when: always
+    expire_in: 7 days
+    paths:
+      - reports/

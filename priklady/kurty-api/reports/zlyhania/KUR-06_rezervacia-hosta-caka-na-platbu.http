@@ -1,0 +1,38 @@
+# Scenár: Rezervácia hosťa čaká na platbu
+# Feature: features/rezervacie/vytvorenie.feature
+# Výsledok: FAILED – AssertionError [ERR_ASSERTION]: odpoveď nezodpovedá schéme Rezervacia (api/openapi.yaml 1.4.0):
+
+### 1 – 2026-11-26T13:12:15.377Z
+POST https://api.kurty.example/test/api/v1/rezervacie
+Accept: application/json
+Authorization: Bearer ****
+Content-Type: application/json
+
+{
+  "kurtId": "K4",
+  "od": "2026-11-28T16:00:00+01:00",
+  "do": "2026-11-28T17:00:00+01:00",
+  "hostId": "host-001"
+}
+
+HTTP/1.1 201 Created
+content-length: 262
+content-type: application/json
+date: Thu, 26 Nov 2026 13:12:15 GMT
+traceparent: 00-d4a0c7e93b5f4e12a6b8f0d2c1e7a594-6f0a2d8c4e1b3957-01
+
+{
+  "rezervaciaId": "RZ-20261126-0415",
+  "kurtId": "K4",
+  "hostId": "host-001",
+  "od": "2026-11-28T16:00:00+01:00",
+  "do": "2026-11-28T17:00:00+01:00",
+  "stav": "CAKA_NA_PLATBU",
+  "cena": {
+    "suma": 18,
+    "mena": "EUR"
+  },
+  "platnaDo": "2026-11-26T14:27:15+01:00"
+}
+
+# trvanie: 156 ms

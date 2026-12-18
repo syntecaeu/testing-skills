@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(pwsh -NoProfile -File \"<DOMOV>/.claude/plugins/cache/skilly-testera/tester/<VERZIA>/skills/zaved-projekt/scripts/najdi-profil.ps1\"*)",
+      "Bash(pwsh -NoProfile -File \"<DOMOV>/.claude/plugins/cache/skilly-testera/tester/<VERZIA>/skills/najdi-logy/../zaved-projekt/scripts/najdi-profil.ps1\"*)",
+      "Bash(pwsh -NoProfile -File \"<DOMOV>/.claude/plugins/cache/skilly-testera/tester/<VERZIA>/skills/novy-bug/../zaved-projekt/scripts/najdi-profil.ps1\"*)",
+      "Bash(pwsh -NoProfile -File \"<DOMOV>/.claude/plugins/cache/skilly-testera/tester/<VERZIA>/skills/novy-test/../zaved-projekt/scripts/najdi-profil.ps1\"*)",
+      "Bash(pwsh -NoProfile -File \"<DOMOV>/.claude/plugins/cache/skilly-testera/tester/<VERZIA>/skills/padnuty-test/../zaved-projekt/scripts/najdi-profil.ps1\"*)",
+      "Bash(pwsh -NoProfile -File \"<DOMOV>/.claude/plugins/cache/skilly-testera/tester/<VERZIA>/skills/vlastny-plugin/../zaved-projekt/scripts/najdi-profil.ps1\"*)",
+      "Bash(pwsh -NoProfile -File \"<DOMOV>/.claude/plugins/cache/skilly-testera/tester/<VERZIA>/skills/zbal-session/scripts/zapisy.ps1\"*)",
+      "Bash(pwsh -NoProfile -File \"<DOMOV>/.claude/plugins/cache/skilly-testera/tester/<VERZIA>/skills/zbal-session/scripts/ziadosti.ps1\"*)",
+      "Bash(pwsh -NoProfile -File \"<DOMOV>/.claude/plugins/cache/skilly-testera/tester/<VERZIA>/skills/vlastny-plugin/scripts/skontroluj.ps1\" *)"
+    ]
+  }
+}

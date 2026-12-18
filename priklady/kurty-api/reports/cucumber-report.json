@@ -1,0 +1,531 @@
+[
+  {
+    "description": "  Člen klubu si rezervuje voľný kurt na jednu alebo dve hodiny v otváracom čase.\n  Hosť si rezervuje kurt s platbou vopred.",
+    "elements": [
+      {
+        "description": "",
+        "id": "rezervacie/vytvorenie;clen-si-rezervuje-volny-kurt",
+        "keyword": "Scenár",
+        "line": 8,
+        "name": "Člen si rezervuje voľný kurt",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Pokiaľ ",
+            "line": 9,
+            "name": "som člen \"clen-001\"",
+            "match": {
+              "location": "features/step_definitions/rezervacie.steps.js:22"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 210000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Keď ",
+            "line": 10,
+            "name": "si rezervujem kurt \"K1\" na deň D+2 od \"08:00\" do \"09:00\"",
+            "match": {
+              "location": "features/step_definitions/rezervacie.steps.js:43"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 151000000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Tak ",
+            "line": 11,
+            "name": "dostanem stav 201",
+            "match": {
+              "location": "features/step_definitions/rezervacie.steps.js:52"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 420000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "A ",
+            "line": 12,
+            "name": "odpoveď zodpovedá schéme \"Rezervacia\"",
+            "match": {
+              "location": "features/step_definitions/rezervacie.steps.js:58"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 2310000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "A ",
+            "line": 13,
+            "name": "rezervácia má stav \"POTVRDENA\"",
+            "match": {
+              "location": "features/step_definitions/rezervacie.steps.js:62"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 180000
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rezervacie",
+            "line": 2
+          },
+          {
+            "name": "@KUR-01",
+            "line": 7
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "rezervacie/vytvorenie;obsadeny-cas-sa-neda-rezervovat-druhykrat",
+        "keyword": "Scenár",
+        "line": 16,
+        "name": "Obsadený čas sa nedá rezervovať druhýkrát",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Pokiaľ ",
+            "line": 17,
+            "name": "člen \"clen-002\" má rezerváciu kurtu \"K2\" na deň D+2 od \"10:00\" do \"11:00\"",
+            "match": {
+              "location": "features/step_definitions/rezervacie.steps.js:30"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 139000000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "A ",
+            "line": 18,
+            "name": "som člen \"clen-003\"",
+            "match": {
+              "location": "features/step_definitions/rezervacie.steps.js:22"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 150000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Keď ",
+            "line": 19,
+            "name": "si rezervujem kurt \"K2\" na deň D+2 od \"10:00\" do \"11:00\"",
+            "match": {
+              "location": "features/step_definitions/rezervacie.steps.js:43"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 97000000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Tak ",
+            "line": 20,
+            "name": "dostanem stav 409",
+            "match": {
+              "location": "features/step_definitions/rezervacie.steps.js:52"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 390000
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rezervacie",
+            "line": 2
+          },
+          {
+            "name": "@KUR-02",
+            "line": 15
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "rezervacie/vytvorenie;clen-s-dvomi-buducimi-rezervaciami-nedostane-tretiu",
+        "keyword": "Scenár",
+        "line": 23,
+        "name": "Člen s dvomi budúcimi rezerváciami nedostane tretiu",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Pokiaľ ",
+            "line": 24,
+            "name": "som člen \"clen-004\"",
+            "match": {
+              "location": "features/step_definitions/rezervacie.steps.js:22"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 160000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "A ",
+            "line": 25,
+            "name": "mám rezerváciu kurtu \"K1\" na deň D+3 od \"07:00\" do \"08:00\"",
+            "match": {
+              "location": "features/step_definitions/rezervacie.steps.js:36"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 143000000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "A ",
+            "line": 26,
+            "name": "mám rezerváciu kurtu \"K1\" na deň D+4 od \"07:00\" do \"08:00\"",
+            "match": {
+              "location": "features/step_definitions/rezervacie.steps.js:36"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 131000000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Keď ",
+            "line": 27,
+            "name": "si rezervujem kurt \"K1\" na deň D+5 od \"07:00\" do \"08:00\"",
+            "match": {
+              "location": "features/step_definitions/rezervacie.steps.js:43"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 212000000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Tak ",
+            "line": 28,
+            "name": "dostanem stav 422",
+            "match": {
+              "location": "features/step_definitions/rezervacie.steps.js:52"
+            },
+            "result": {
+              "status": "failed",
+              "duration": 1200000,
+              "error_message": "AssertionError [ERR_ASSERTION]: čakal som stav 422, prišiel 500 (POST /api/v1/rezervacie)\n\n500 !== 422\n\n    at World.<anonymous> (features/step_definitions/rezervacie.steps.js:54:5)"
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "A ",
+            "line": 29,
+            "name": "chyba má kód \"LIMIT_REZERVACII\"",
+            "match": {
+              "location": "features/step_definitions/rezervacie.steps.js:72"
+            },
+            "result": {
+              "status": "skipped"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rezervacie",
+            "line": 2
+          },
+          {
+            "name": "@KUR-03",
+            "line": 22
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "rezervacie/vytvorenie;rezervacia-mimo-otvaracieho-casu-je-odmietnuta",
+        "keyword": "Scenár",
+        "line": 32,
+        "name": "Rezervácia mimo otváracieho času je odmietnutá",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Pokiaľ ",
+            "line": 33,
+            "name": "som člen \"clen-005\"",
+            "match": {
+              "location": "features/step_definitions/rezervacie.steps.js:22"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 140000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Keď ",
+            "line": 34,
+            "name": "si rezervujem kurt \"K1\" na deň D+2 od \"22:00\" do \"23:00\"",
+            "match": {
+              "location": "features/step_definitions/rezervacie.steps.js:43"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 88000000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Tak ",
+            "line": 35,
+            "name": "dostanem stav 422",
+            "match": {
+              "location": "features/step_definitions/rezervacie.steps.js:52"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 360000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "A ",
+            "line": 36,
+            "name": "chyba má kód \"MIMO_OTVARACIEHO_CASU\"",
+            "match": {
+              "location": "features/step_definitions/rezervacie.steps.js:72"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 170000
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rezervacie",
+            "line": 2
+          },
+          {
+            "name": "@KUR-04",
+            "line": 31
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "rezervacie/vytvorenie;rezervacia-hosta-caka-na-platbu",
+        "keyword": "Scenár",
+        "line": 39,
+        "name": "Rezervácia hosťa čaká na platbu",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Pokiaľ ",
+            "line": 40,
+            "name": "som hosť \"host-001\"",
+            "match": {
+              "location": "features/step_definitions/rezervacie.steps.js:26"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 150000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Keď ",
+            "line": 41,
+            "name": "si rezervujem kurt \"K4\" na deň D+2 od \"16:00\" do \"17:00\"",
+            "match": {
+              "location": "features/step_definitions/rezervacie.steps.js:43"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 156000000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Tak ",
+            "line": 42,
+            "name": "dostanem stav 201",
+            "match": {
+              "location": "features/step_definitions/rezervacie.steps.js:52"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 380000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "A ",
+            "line": 43,
+            "name": "odpoveď zodpovedá schéme \"Rezervacia\"",
+            "match": {
+              "location": "features/step_definitions/rezervacie.steps.js:58"
+            },
+            "result": {
+              "status": "failed",
+              "duration": 2900000,
+              "error_message": "AssertionError [ERR_ASSERTION]: odpoveď nezodpovedá schéme Rezervacia (api/openapi.yaml 1.4.0):\n  /stav must be equal to one of the allowed values: POTVRDENA, ZRUSENA\n  / must NOT have additional properties: platnaDo\n    at overSchemu (features/support/schema.js:22:10)\n    at World.<anonymous> (features/step_definitions/rezervacie.steps.js:59:3)"
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "A ",
+            "line": 44,
+            "name": "rezervácia má stav \"CAKA_NA_PLATBU\"",
+            "match": {
+              "location": "features/step_definitions/rezervacie.steps.js:62"
+            },
+            "result": {
+              "status": "skipped"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rezervacie",
+            "line": 2
+          },
+          {
+            "name": "@KUR-06",
+            "line": 38
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "vytvorenie-rezervacie-kurtu",
+    "line": 3,
+    "keyword": "Požiadavka",
+    "name": "Vytvorenie rezervácie kurtu",
+    "tags": [
+      {
+        "name": "@rezervacie",
+        "line": 2
+      }
+    ],
+    "uri": "features/rezervacie/vytvorenie.feature"
+  },
+  {
+    "description": "  Rezerváciu zrušenú viac než 24 hodín pred začiatkom klub neúčtuje.",
+    "elements": [
+      {
+        "description": "",
+        "id": "rezervacie/zrusenie;zrusenie-viac-nez-24-hodin-pred-zaciatkom-je-bez-poplatku",
+        "keyword": "Scenár",
+        "line": 7,
+        "name": "Zrušenie viac než 24 hodín pred začiatkom je bez poplatku",
+        "steps": [
+          {
+            "arguments": [],
+            "keyword": "Pokiaľ ",
+            "line": 8,
+            "name": "som člen \"clen-006\"",
+            "match": {
+              "location": "features/step_definitions/rezervacie.steps.js:22"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 150000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "A ",
+            "line": 9,
+            "name": "mám rezerváciu kurtu \"K2\" na deň D+3 od \"18:00\" do \"19:00\"",
+            "match": {
+              "location": "features/step_definitions/rezervacie.steps.js:36"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 138000000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Keď ",
+            "line": 10,
+            "name": "zruším rezerváciu",
+            "match": {
+              "location": "features/step_definitions/rezervacie.steps.js:48"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 20004000000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Tak ",
+            "line": 11,
+            "name": "dostanem stav 204",
+            "match": {
+              "location": "features/step_definitions/rezervacie.steps.js:52"
+            },
+            "result": {
+              "status": "failed",
+              "duration": 1100000,
+              "error_message": "AssertionError [ERR_ASSERTION]: čakal som stav 204, prišiel 504 (DELETE /api/v1/rezervacie/RZ-20261126-0418)\n\n504 !== 204\n\n    at World.<anonymous> (features/step_definitions/rezervacie.steps.js:54:5)"
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "A ",
+            "line": 12,
+            "name": "rezervácia má stav \"ZRUSENA\" a poplatok 0",
+            "match": {
+              "location": "features/step_definitions/rezervacie.steps.js:66"
+            },
+            "result": {
+              "status": "skipped"
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@rezervacie",
+            "line": 2
+          },
+          {
+            "name": "@KUR-05",
+            "line": 6
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "zrusenie-rezervacie",
+    "line": 3,
+    "keyword": "Požiadavka",
+    "name": "Zrušenie rezervácie",
+    "tags": [
+      {
+        "name": "@rezervacie",
+        "line": 2
+      }
+    ],
+    "uri": "features/rezervacie/zrusenie.feature"
+  }
+]

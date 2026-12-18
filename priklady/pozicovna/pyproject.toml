@@ -1,0 +1,11 @@
+[project]
+name = "pozicovna"
+version = "0.3.0"
+requires-python = ">=3.10"
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--junitxml=vysledky/junit.xml"
