@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 416" role="img" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">
+<title>Z čoho sa skladá skill</title>
+<desc>Hore je SKILL.md: postup krok za krokom, rovnaký pre každý projekt; skúška skillu overí, že postup zaberá. K postupu si skill berie štyri veci a každá sa mení podľa niečoho iného: profil projektu podľa projektu, vrstva technológie podľa typu systému, vrstva frameworku podľa frameworku, adaptér podľa nástroja. Adaptér hovorí s nástrojom, napríklad s Loki, Jirou alebo GitLab CI. Pri zmene sa vymení len jedna časť, postup ostáva.</desc>
+<rect x="0" y="0" width="880" height="416" rx="14" fill="#091827"/>
+<text x="32" y="46" font-size="20" font-weight="600" fill="#E4EBF1">Z čoho sa skladá skill</text>
+
+<rect x="32" y="70" width="816" height="72" rx="8" fill="#132538"/>
+<text x="60" y="100" font-size="16" font-weight="600" fill="#74C3C3">SKILL.md</text>
+<text x="60" y="124" font-size="14" fill="#8FA5B6">postup krok za krokom, rovnaký pre každý projekt</text>
+<text x="828" y="100" font-size="15" font-weight="600" fill="#E4EBF1" text-anchor="end">skúška skillu</text>
+<text x="828" y="124" font-size="14" fill="#8FA5B6" text-anchor="end">overí, že postup zaberá</text>
+<line x1="44" y1="84" x2="44" y2="128" stroke="#74C3C3" stroke-width="4" stroke-linecap="round"/>
+
+<text x="32" y="178" font-size="14" fill="#8FA5B6">K postupu si skill berie štyri veci  ·  každá sa mení podľa niečoho iného</text>
+<g>
+<rect x="32" y="190" width="192" height="96" rx="8" fill="#132538"/>
+<text x="48" y="218" font-size="16" font-weight="600" fill="#E4EBF1">Profil projektu</text>
+<text x="48" y="242" font-size="14" fill="#8FA5B6">fakty o projekte</text>
+<text x="48" y="268" font-size="14" font-weight="600" fill="#2E9BE0">podľa projektu</text>
+<rect x="240" y="190" width="192" height="96" rx="8" fill="#132538"/>
+<text x="256" y="218" font-size="16" font-weight="600" fill="#E4EBF1">Vrstva technológie</text>
+<text x="256" y="242" font-size="14" fill="#8FA5B6">vety pre typ systému</text>
+<text x="256" y="268" font-size="14" font-weight="600" fill="#2E9BE0">podľa typu systému</text>
+<rect x="448" y="190" width="192" height="96" rx="8" fill="#132538"/>
+<text x="464" y="218" font-size="16" font-weight="600" fill="#E4EBF1">Vrstva frameworku</text>
+<text x="464" y="242" font-size="14" fill="#8FA5B6">pasce frameworku</text>
+<text x="464" y="268" font-size="14" font-weight="600" fill="#2E9BE0">podľa frameworku</text>
+<rect x="656" y="190" width="192" height="96" rx="8" fill="#132538"/>
+<text x="672" y="218" font-size="16" font-weight="600" fill="#E4EBF1">Adaptér</text>
+<text x="672" y="242" font-size="14" fill="#8FA5B6">skript k nástroju</text>
+<text x="672" y="268" font-size="14" font-weight="600" fill="#2E9BE0">podľa nástroja</text>
+</g>
+<text x="752" y="310" font-size="16" fill="#8FA5B6" text-anchor="middle">↓</text>
+
+<rect x="32" y="320" width="608" height="64" rx="8" fill="#1E2A30" stroke="#8A5A22" stroke-width="1"/>
+<text x="48" y="358" font-size="15" fill="#E4EBF1"><tspan font-weight="600" fill="#F69225">Pri zmene</tspan> sa vymení len jedna časť, postup ostáva</text>
+<rect x="656" y="320" width="192" height="64" rx="8" fill="#0E1F31" stroke="#23415C" stroke-width="1"/>
+<text x="672" y="346" font-size="16" font-weight="600" fill="#E4EBF1">Nástroj</text>
+<text x="672" y="370" font-size="14" fill="#8FA5B6">Loki, Jira, GitLab CI</text>
+</svg>

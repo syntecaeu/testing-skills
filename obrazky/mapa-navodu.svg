@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 482" role="img" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">
+<title>Mapa návodu pre začiatočníka</title>
+<desc>Spoločná časť má päť krokov: čo budeš potrebovať, stiahnutie repa, kópia cvičného projektu, inštalácia pluginu a prvé spustenie. Potom jedna z dvoch ciest. Cesta Všeobecný s pluginom tester na projekte pozicovna: zaved-projekt, spustenie testov, novy-test. Cesta API s pluginom tester-rest na projekte kurty-api: zaved-projekt, padnuty-test, novy-bug. Na vlastnom projekte sa zopakuje krok 4 a zaved-projekt.</desc>
+<rect x="0" y="0" width="880" height="482" rx="14" fill="#091827"/>
+<text x="32" y="46" font-size="20" font-weight="600" fill="#E4EBF1">Prvý projekt: mapa návodu</text>
+
+<text x="32" y="84" font-size="14" fill="#8FA5B6">Spoločná časť  ·  kroky 1–5  ·  pre obe cesty</text>
+<g>
+<rect x="32" y="96" width="148" height="64" rx="8" fill="#0E1F31" stroke="#23415C" stroke-width="1"/>
+<text x="46" y="122" font-size="16" font-weight="600" fill="#E4EBF1">1 · Príprava</text>
+<text x="46" y="146" font-size="14" fill="#8FA5B6">pwsh, claude, git</text>
+<rect x="199" y="96" width="148" height="64" rx="8" fill="#0E1F31" stroke="#23415C" stroke-width="1"/>
+<text x="213" y="122" font-size="16" font-weight="600" fill="#E4EBF1">2 · Repo</text>
+<text x="213" y="146" font-size="14" fill="#8FA5B6">stiahnuť</text>
+<rect x="366" y="96" width="148" height="64" rx="8" fill="#0E1F31" stroke="#23415C" stroke-width="1"/>
+<text x="380" y="122" font-size="16" font-weight="600" fill="#E4EBF1">3 · Kópia</text>
+<text x="380" y="146" font-size="14" fill="#8FA5B6">mimo klonu</text>
+<rect x="533" y="96" width="148" height="64" rx="8" fill="#0E1F31" stroke="#23415C" stroke-width="1"/>
+<text x="547" y="122" font-size="16" font-weight="600" fill="#E4EBF1">4 · Plugin</text>
+<text x="547" y="146" font-size="14" fill="#8FA5B6">jeden z dvoch</text>
+<rect x="700" y="96" width="148" height="64" rx="8" fill="#0E1F31" stroke="#23415C" stroke-width="1"/>
+<text x="714" y="122" font-size="16" font-weight="600" fill="#E4EBF1">5 · Spustenie</text>
+<text x="714" y="146" font-size="14" fill="#8FA5B6">claude</text>
+</g>
+<g font-size="16" fill="#8FA5B6" text-anchor="middle">
+<text x="189.5" y="134">→</text>
+<text x="356.5" y="134">→</text>
+<text x="523.5" y="134">→</text>
+<text x="690.5" y="134">→</text>
+</g>
+
+<text x="32" y="196" font-size="14" fill="#8FA5B6">Cesta <tspan font-weight="600" fill="#E4EBF1">Všeobecný</tspan>  ·  plugin tester  ·  cvičný projekt pozicovna</text>
+<g>
+<rect x="32" y="208" width="240" height="64" rx="8" fill="#132538"/>
+<text x="48" y="234" font-size="16" font-weight="600" fill="#74C3C3">1 · zaved-projekt</text>
+<text x="48" y="258" font-size="14" fill="#8FA5B6">vznikne profil projektu</text>
+<rect x="320" y="208" width="240" height="64" rx="8" fill="#132538"/>
+<text x="336" y="234" font-size="16" font-weight="600" fill="#E4EBF1">2 · spusti testy</text>
+<text x="336" y="258" font-size="14" fill="#8FA5B6">všetky prejdú</text>
+<rect x="608" y="208" width="240" height="64" rx="8" fill="#132538"/>
+<text x="624" y="234" font-size="16" font-weight="600" fill="#74C3C3">3 · novy-test</text>
+<text x="624" y="258" font-size="14" fill="#8FA5B6">najprv hľadá existujúci</text>
+</g>
+<g font-size="16" fill="#8FA5B6" text-anchor="middle">
+<text x="296" y="246">→</text>
+<text x="584" y="246">→</text>
+</g>
+
+<text x="32" y="308" font-size="14" fill="#8FA5B6">Cesta <tspan font-weight="600" fill="#E4EBF1">API</tspan>  ·  plugin tester-rest  ·  cvičný projekt kurty-api</text>
+<g>
+<rect x="32" y="320" width="240" height="64" rx="8" fill="#132538"/>
+<text x="48" y="346" font-size="16" font-weight="600" fill="#74C3C3">1 · zaved-projekt</text>
+<text x="48" y="370" font-size="14" fill="#8FA5B6">vznikne profil projektu</text>
+<rect x="320" y="320" width="240" height="64" rx="8" fill="#132538"/>
+<text x="336" y="346" font-size="16" font-weight="600" fill="#74C3C3">2 · padnuty-test</text>
+<text x="336" y="370" font-size="14" fill="#8FA5B6">rozbor uloženého pádu</text>
+<rect x="608" y="320" width="240" height="64" rx="8" fill="#132538"/>
+<text x="624" y="346" font-size="16" font-weight="600" fill="#74C3C3">3 · novy-bug</text>
+<text x="624" y="370" font-size="14" fill="#8FA5B6">text bugu nanečisto</text>
+</g>
+<g font-size="16" fill="#8FA5B6" text-anchor="middle">
+<text x="296" y="358">→</text>
+<text x="584" y="358">→</text>
+</g>
+
+<rect x="32" y="406" width="816" height="44" rx="8" fill="#1E2A30" stroke="#8A5A22" stroke-width="1"/>
+<text x="48" y="434" font-size="15" fill="#E4EBF1"><tspan font-weight="600" fill="#F69225">Na vlastnom projekte</tspan>  ·  zopakuj krok 4 a zaved-projekt so svojimi odpoveďami</text>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 362" role="img" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">
+<title>Ako sa rozhodne o jednej akcii agenta</title>
+<desc>Akcia sa porovná so zoznamami v pevnom poradí. Keď zodpovedá pravidlu deny, je zakázaná. Inak keď zodpovedá pravidlu ask, agent sa opýta, aj v auto mode. Inak keď zodpovedá pravidlu allow, vykoná sa bez klasifikátora. Ostatné posúdi klasifikátor: bezpečné sa vykoná, na rizikové sa agent opýta.</desc>
+<rect x="0" y="0" width="880" height="362" rx="14" fill="#091827"/>
+<text x="32" y="46" font-size="20" font-weight="600" fill="#E4EBF1">Ako sa rozhodne o jednej akcii</text>
+
+<text x="32" y="84" font-size="14" fill="#8FA5B6">Zodpovedá akcia pravidlu?  ·  zľava doprava, prvá zhoda rozhodne</text>
+<g>
+<rect x="32" y="96" width="160" height="64" rx="8" fill="#132538"/>
+<text x="48" y="122" font-size="16" font-weight="600" fill="#E4EBF1">deny?</text>
+<text x="48" y="146" font-size="14" fill="#8FA5B6">nezvratné</text>
+<rect x="232" y="96" width="160" height="64" rx="8" fill="#132538"/>
+<text x="248" y="122" font-size="16" font-weight="600" fill="#E4EBF1">ask?</text>
+<text x="248" y="146" font-size="14" fill="#8FA5B6">von z počítača</text>
+<rect x="432" y="96" width="160" height="64" rx="8" fill="#132538"/>
+<text x="448" y="122" font-size="16" font-weight="600" fill="#E4EBF1">allow?</text>
+<text x="448" y="146" font-size="14" fill="#8FA5B6">čítanie a vratné</text>
+<rect x="632" y="96" width="216" height="64" rx="8" fill="#132538"/>
+<text x="648" y="122" font-size="16" font-weight="600" fill="#E4EBF1">klasifikátor</text>
+<text x="648" y="146" font-size="14" fill="#8FA5B6">všetko ostatné</text>
+</g>
+<g font-size="14" fill="#8FA5B6" text-anchor="middle">
+<text x="212" y="120">nie</text>
+<text x="412" y="120">nie</text>
+<text x="612" y="120">nie</text>
+</g>
+<g font-size="16" fill="#8FA5B6" text-anchor="middle">
+<text x="212" y="142">→</text>
+<text x="412" y="142">→</text>
+<text x="612" y="142">→</text>
+</g>
+<g font-size="14" fill="#8FA5B6" text-anchor="middle">
+<text x="112" y="186">áno ↓</text>
+<text x="312" y="186">áno ↓</text>
+<text x="512" y="186">áno ↓</text>
+<text x="740" y="186">↓</text>
+</g>
+
+<g>
+<rect x="32" y="200" width="160" height="64" rx="8" fill="#0E1F31" stroke="#23415C" stroke-width="1"/>
+<text x="48" y="226" font-size="16" font-weight="600" fill="#E5534B">zakázané</text>
+<text x="48" y="250" font-size="14" fill="#8FA5B6">nevykoná sa</text>
+<rect x="232" y="200" width="160" height="64" rx="8" fill="#0E1F31" stroke="#23415C" stroke-width="1"/>
+<text x="248" y="226" font-size="16" font-weight="600" fill="#F69225">opýta sa</text>
+<text x="248" y="250" font-size="14" fill="#8FA5B6">aj v auto mode</text>
+<rect x="432" y="200" width="160" height="64" rx="8" fill="#0E1F31" stroke="#23415C" stroke-width="1"/>
+<text x="448" y="226" font-size="16" font-weight="600" fill="#74C3C3">vykoná sa</text>
+<text x="448" y="250" font-size="14" fill="#8FA5B6">bez klasifikátora</text>
+<rect x="632" y="200" width="216" height="64" rx="8" fill="#0E1F31" stroke="#23415C" stroke-width="1"/>
+<text x="648" y="226" font-size="15" fill="#8FA5B6">bezpečné → <tspan font-weight="600" fill="#74C3C3">vykoná sa</tspan></text>
+<text x="648" y="250" font-size="15" fill="#8FA5B6">rizikové → <tspan font-weight="600" fill="#F69225">opýta sa</tspan></text>
+</g>
+
+<rect x="32" y="286" width="816" height="44" rx="8" fill="#1E2A30" stroke="#8A5A22" stroke-width="1"/>
+<text x="48" y="314" font-size="15" fill="#E4EBF1"><tspan font-weight="600" fill="#F69225">Poradie je pevné</tspan>  ·  deny prebije ask, ask prebije aj širšie allow</text>
+</svg>

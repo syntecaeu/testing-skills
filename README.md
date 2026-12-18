@@ -2,14 +2,15 @@
 
 Repozitár prenáša do ďalších projektov to, čo sa osvedčilo pri práci s AI agentom (Claude Code) v testovaní: hotové skilly, nastavenie oprávnení pre auto mode a návod, ako si z toho postaviť vlastný plugin. Skilly sú postupy krok za krokom, od zadania cez test a pitvu pádu až po nahlásený bug.
 
+Repozitár je určený testerom a tímom, ktoré s agentom začínajú. Postupy sú obyčajný text, takže princípy sa dajú preniesť aj k inému agentovi. Líšia sa príkazy a názvy súborov.
+
 Repozitár je marketplace `skilly-testera` s dvomi pluginmi:
 
 - **`tester`**: všeobecné skilly, ktoré nezávisia od technológie, a návod `/tester:vlastny-plugin`, podľa ktorého si tím postaví plugin pre svoju technológiu a nástroje;
 - **`tester-rest`**: hotový plugin pre integračné testovanie REST API (Cucumber s Gherkinom, Grafana Loki, Jira Cloud, GitLab CI). Vznikol z `tester` podľa toho návodu.
 
-Skilly vznikli pri integračnom testovaní REST API. Skúšky skillov bežia na malých vymyslených projektoch v tomto repe. Na iných technológiách zatiaľ vyskúšané nie sú.
-
-Je určený testerom a tímom, ktoré s agentom začínajú. Postupy sú obyčajný text, takže princípy sa dajú preniesť aj k inému agentovi. Líšia sa príkazy a názvy súborov.
+> [!NOTE]
+> Skilly vznikli pri integračnom testovaní REST API. Skúšky skillov bežia na malých vymyslených projektoch v tomto repe. Na iných technológiách zatiaľ vyskúšané nie sú.
 
 ## Kde začať
 
@@ -63,7 +64,7 @@ Osem pravidiel, na ktorých skilly stoja. Podrobne sú v skilloch a v [`POKROCIL
 5. **Kontrola vstupu pred testom** – očakávaj vlastnosť, nie odpísanú hodnotu.
 6. **Najprv odlož dôkaz** – potom overuj od najlacnejšieho.
 7. **Kandidáta na duplicitu prečítaj celého** – nie len názov.
-8. **Mechanizmus hore** – komponent hovorí, kam oprava patrí.
+8. **Mechanizmus hore** – bug pomenuje príčinu hneď v názve a v prvej vete; komponent hovorí, kam oprava patrí.
 
 </details>
 
@@ -71,8 +72,8 @@ Osem pravidiel, na ktorých skilly stoja. Podrobne sú v skilloch a v [`POKROCIL
 
 | Testujete | Plugin | Čo potom |
 |-----------|--------|----------|
-| REST API (Cucumber, Loki, Jira Cloud, GitLab CI alebo podobné) | `tester-rest` | `/tester-rest:zaved-projekt`, potom skilly priamo; iný nástroj = iný adaptér |
-| inú technológiu (GUI, iný framework, iné nástroje) | `tester` | `/tester:zaved-projekt` a skilly hneď vo všeobecnej podobe; `/tester:vlastny-plugin` postaví plugin pre vašu technológiu |
+| REST API (Cucumber, Loki, Jira Cloud, GitLab CI alebo podobné) | `tester-rest` | `/tester-rest:zaved-projekt`, potom skilly priamo. Iný nástroj logov, bugov alebo CI potrebuje vlastný adaptér |
+| inú technológiu (GUI, iný framework, iné nástroje) | `tester` | `/tester:zaved-projekt`, potom skilly vo všeobecnej podobe. `/tester:vlastny-plugin` postaví plugin pre vašu technológiu |
 
 Skilly v pluginoch:
 
@@ -91,7 +92,16 @@ Príkazy majú prefix pluginu: `/tester:padnuty-test`, `/tester-rest:padnuty-tes
 
 ![Ktorý skill kedy: zadanie, novy-test, beh; keď beh padne padnuty-test, novy-bug, oprava a retest; zaved-projekt raz na začiatku, zbal-session kedykoľvek.](obrazky/ktory-skill-kedy.svg)
 
-Postup v práci: `zaved-projekt` raz na začiatku, potom zadanie → `novy-test` → beh. Keď beh padne → `padnuty-test` (podľa potreby `najdi-logy`). Pri chybe systému → `novy-bug`, po oprave retest cez `novy-bug`. `zbal-session` kedykoľvek, keď kontext rastie.
+<details>
+<summary>Textová podoba</summary>
+
+1. `zaved-projekt` raz na začiatku.
+2. Zadanie → `novy-test` → beh.
+3. Keď beh padne → `padnuty-test`, podľa potreby `najdi-logy`.
+4. Pri chybe systému → `novy-bug`, po oprave retest cez `novy-bug`.
+5. `zbal-session` kedykoľvek, keď kontext rastie.
+
+</details>
 
 ## Dobrý bug
 

@@ -17,11 +17,15 @@ V projekte má byť zapnutý **len jeden** z pluginov. Oba obsahujú skoro rovna
 }
 ```
 
-Hodnota `false` pre druhý plugin ho v projekte vypne aj vtedy, keď ho má niekto z tímu nainštalovaný pre všetky svoje projekty. Pridanie marketplace s `--scope project` zapíše do toho istého súboru aj `extraKnownMarketplaces` so zdrojom marketplace. Claude Code potom ponúkne marketplace a plugin každému, kto projektu dôveruje a otvorí ho. Ak si marketplace pridal z klonu, nahraď tam cestu adresou, ktorú vidí celý tím.
+- Hodnota `false` pre druhý plugin ho v projekte vypne aj vtedy, keď ho má niekto z tímu nainštalovaný pre všetky svoje projekty.
+- Pridanie marketplace s `--scope project` zapíše do toho istého súboru aj `extraKnownMarketplaces` so zdrojom marketplace. Claude Code potom ponúkne marketplace a plugin každému, kto projektu dôveruje a otvorí ho.
+- Ak si marketplace pridal z klonu, nahraď tam cestu adresou, ktorú vidí celý tím.
 
 Vzory s oprávneniami na skopírovanie do `.claude/` projektu sú v priečinku `settings/`, vysvetlenie v [Oprávnenia a auto mode](#oprávnenia-a-auto-mode).
 
 ## Pojmy
+
+![Z čoho sa skladá skill: postup v SKILL.md a k nemu profil projektu, vrstva technológie, vrstva frameworku a adaptér k nástroju; každá časť sa mení podľa niečoho iného.](obrazky/z-coho-sa-sklada-skill.svg)
 
 | Pojem | Jednou vetou |
 |-------|--------------|
@@ -103,23 +107,19 @@ V auto mode agent pracuje bez toho, aby sa pýtal na každý krok: akcie, ktoré
 
 Ako sa rozhodne o jednej akcii agenta:
 
-```mermaid
-%%{init: {"htmlLabels": false, "markdownAutoWrap": false, "flowchart": {"htmlLabels": false, "wrappingWidth": 1000, "rankSpacing": 252}}}%%
-flowchart LR
-    D{"deny?"} -- "nie" --> Q{"ask?"} -- "nie" --> L{"allow?"} -- "nie" --> C{"klasifikátor"}
-    D -- "áno" --> X["zakázané"]
-    Q -- "áno" --> U["opýta sa"]
-    L -- "áno" --> OK["vykoná sa"]
-    C -- "bezpečné" --> OK
-    C -- "rizikové" --> U
+![Rozhodovanie o akcii agenta zľava doprava: deny znamená zakázané, ask opýta sa, allow vykoná sa, ostatné posúdi klasifikátor.](obrazky/rozhodnutie-o-akcii.svg)
 
-    classDef ok fill:#00a63e,stroke:#00702a,color:#111111
-    classDef zle fill:#f44336,stroke:#c62828,color:#111111
-    classDef caka fill:#e65100,stroke:#bf360c,color:#111111
-    class OK ok
-    class X zle
-    class U caka
-```
+<details>
+<summary>Textová podoba</summary>
+
+Akcia sa porovnáva so zoznamami v tomto poradí a prvá zhoda rozhodne:
+
+1. Zodpovedá pravidlu `deny`? Je zakázaná.
+2. Zodpovedá pravidlu `ask`? Agent sa opýta.
+3. Zodpovedá pravidlu `allow`? Vykoná sa.
+4. Ostatné posúdi klasifikátor: bezpečné sa vykoná, na rizikové sa agent opýta.
+
+</details>
 
 Pravidlá, ktoré sa osvedčili:
 
@@ -171,7 +171,7 @@ Na čo myslieť:
 - Vzory nepoznajú build ani beh testov tvojho projektu. Príkazy, ktoré len čítajú alebo menia súbory v repe, pridaj do `allow` sám. Príkaz, ktorý vie spustiť čokoľvek (napríklad všeobecný spúšťač skriptov), tam nepatrí.
 - Príkazy, ktoré pravidlá nepokrývajú (napríklad aliasy `glab pipe …`), v auto mode posúdi klasifikátor, mimo neho sa agent opýta.
 
-Auto mode nenahrádza kontrolu: agent nič necommituje ani nezapíše do trackera sám, poistkou lokálnych zmien je `git diff`. Keď agent potrebuje schválenie, session čaká. Pri dlhom behu bez dozoru to treba zvážiť (viď [Agent pracuje aj po zamknutí počítača](#agent-pracuje-aj-po-zamknutí-počítača)).
+Auto mode nenahrádza kontrolu: agent nič necommituje ani nezapíše do trackera sám, poistkou lokálnych zmien je `git diff`. Keď agent potrebuje schválenie, session čaká. Pri dlhom behu bez dozoru to treba zvážiť (pozri [Agent pracuje aj po zamknutí počítača](#agent-pracuje-aj-po-zamknutí-počítača)).
 
 ## Dlhá session a hooky (`zbal-session`)
 
@@ -204,7 +204,7 @@ Zápisy sú v priečinku `ZAPISY_DIR`, inak v `skilly/zapisy` v lokálnom dátov
 > [!WARNING]
 > Zápisy, výpisy logov a zálohy tiketov sa samy nemažú a môžu obsahovať citlivé údaje: maskovanie pozná len bežné tvary tokenov a hesiel. Priečinok `skilly` občas prezri a staré súbory zmaž.
 
-Voliteľne: skill po zbalení `/compact` nenúti ani nezakazuje. Kto compact nepoužíva, pokračuje v novej session a zápis si v nej nájde („nájdi posledný zápis“). Agentovi môže dať do `CLAUDE.md` projektu pokyn „po zbalení session `/compact` neponúkaj“.
+Po zbalení skill `/compact` nevyžaduje ani nezakazuje. Kto compact nepoužíva, pokračuje v novej session a zápis si v nej nájde („nájdi posledný zápis“). Aby agent compact neponúkal, daj do `CLAUDE.md` projektu pokyn „po zbalení session `/compact` neponúkaj“.
 
 ## Agent pracuje aj po zamknutí počítača
 
@@ -231,9 +231,12 @@ Nastavenie platí len pre nabíjačku, batériu nechaj na uspatí. Pri balení n
 
 ## Vlastný plugin
 
-Použi ho, keď tím testuje inú technológiu než REST API alebo má iný framework, nástroj logov, bug tracker či CI. Otvor Claude Code s pluginom `tester` a napíš `/tester:vlastny-plugin`. Agent sa opýta po jednej otázke (technológia, framework, nástroje, cieľový priečinok, meno pluginu) a skilly skopíruje skriptom. Obsah vrstiev nevymýšľa, doplní ho podľa toho, čo povie tím.
+Použi ho, keď tím testuje inú technológiu než REST API alebo má iný framework, nástroj logov, bug tracker či CI. Skilly nekopíruj ručne: otvor Claude Code s pluginom `tester` a napíš `/tester:vlastny-plugin`.
 
-Na prispôsobenie inej technológii nekopíruj ručne, použi `/tester:vlastny-plugin`. Skopíruje skilly, doplní značky vrstvy technológie podľa skúseností tímu, založí kostry adaptérov a skúšky.
+1. Agent sa opýta po jednej otázke: technológia, framework, nástroje, cieľový priečinok, meno pluginu.
+2. Skilly skopíruje skriptom.
+3. Značky vrstvy technológie doplní podľa skúseností tímu. Obsah vrstiev nevymýšľa.
+4. Založí kostry adaptérov a skúšky.
 
 ## Ako si plugin oddeliť
 
@@ -261,7 +264,14 @@ Adaptér token nikdy nevypíše a agent sa naň nepýta: keď chýba, adaptér p
 
 ## Premenné prostredia
 
-Skripty pluginov čítajú z nastavenia testera len premenné z tejto časti a z časti [Len pre API](#len-pre-api). Dve premenné pre nástroje repa (`SKILLY_KONFIG`, `SKILLY_ZAKAZANE`) sú v [`CONTRIBUTING.md`](CONTRIBUTING.md#premenné-prostredia-nástrojov-repa). Hodnoty nikdy nepatria do repa. Okrem nich čítajú systémové premenné (napríklad `LOCALAPPDATA`, `HOME`, `TEMP`) a dve premenné Claude Code, ktoré netreba nastavovať: `CLAUDE_CODE_SESSION_ID` (číslo bežiacej session) a `CLAUDE_CONFIG_DIR` (konfiguračný priečinok, ak nie je predvolený).
+Skripty pluginov čítajú z nastavenia testera len premenné z tejto časti a z časti [Len pre API](#len-pre-api). Hodnoty nikdy nepatria do repa.
+
+Okrem nich skripty čítajú premenné, ktoré netreba nastavovať:
+
+- systémové premenné, napríklad `LOCALAPPDATA`, `HOME`, `TEMP`,
+- dve premenné Claude Code: `CLAUDE_CODE_SESSION_ID` (číslo bežiacej session) a `CLAUDE_CONFIG_DIR` (konfiguračný priečinok, ak nie je predvolený).
+
+Dve premenné pre nástroje repa (`SKILLY_KONFIG`, `SKILLY_ZAKAZANE`) sú v [`CONTRIBUTING.md`](CONTRIBUTING.md#premenné-prostredia-nástrojov-repa).
 
 | Premenná | Na čo slúži |
 |----------|-------------|
@@ -276,17 +286,17 @@ Táto časť platí pre plugin `tester-rest`. Má tri adaptéry. Každý je skri
 **Jira Cloud (`jira-cloud.ps1`)**, skill `novy-bug`
 
 - Vie: hľadať tikety, čítať tiket s komentármi, vypísať povinné polia, založiť tiket, prepísať popis, pridať komentár
-- Vždy sa pýta: každý zápis (`zapis`); najprv ho spustí nanečisto a ukáže návrh, naozaj zapíše až po tvojom súhlase (`-Potvrdene`)
+- Zápis: vždy sa pýta. Každý zápis (`zapis`) najprv spustí nanečisto a ukáže návrh, naozaj zapíše až po tvojom súhlase (`-Potvrdene`)
 
 **Loki (`loki.ps1`)**, skill `najdi-logy`
 
 - Vie: stiahnuť logy podľa korelačného identifikátora cez Grafanu; maskuje tajomstvá a dlhé riadky skráti
-- Vždy sa pýta: nič, len číta
+- Zápis: nemá, len číta
 
 **GitLab CI (`gitlab-ci.ps1`)**, skill `ci-stav`
 
 - Vie: zoznam otvorených merge requestov, stav pipeline podľa ID, merge requestu alebo vetvy, koniec logu jobu
-- Vždy sa pýta: zápis adaptér nemá: opätovné spustenie pipeline, zrušenie, zlúčenie ani komentár nespustí bez tvojho súhlasu (priamo príkazom `glab`)
+- Zápis: adaptér ho nemá. Opätovné spustenie pipeline, zrušenie, zlúčenie ani komentár agent nespustí bez tvojho súhlasu (priamo príkazom `glab`)
 
 Prechod stavu tiketu, priradenie a prílohy Jira adaptér nemá. Agent ich po tvojom súhlase urobí cez konektor (MCP), ak je pripojený, inak ti povie, čo urobiť ručne.
 

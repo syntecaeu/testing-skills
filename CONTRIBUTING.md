@@ -21,17 +21,27 @@ pwsh -NoProfile -File tests/kontrola.ps1
 
 Kontrola skončí `Všetko OK` a kódom 0, inak vypíše `CHYBA` so súborom a dôvodom. Overuje:
 
-- **zakázané reťazce** vo všetkých súboroch, ktoré by išli do repa (aj v `docs/` a v menách súborov). Zoznam je mimo repa: `SKILLY_ZAKAZANE`, inak `skilly/zakazane.txt` v lokálnom dátovom adresári (Windows `%LOCALAPPDATA%`). Jeden reťazec na riadok: mená zákazníka, projektu, interných hostov a osôb, s ktorými pracuješ. Prázdny alebo chýbajúci zoznam je chyba. Hodnoty sa nikdy nevypisujú, hlásenie ukáže len súbor a číslo riadku zoznamu;
-- **tvary, ktoré do repa nepatria** (napríklad cesty a názvy typické pre tvoj projekt) v `plugins/` a `tests/skusky/`. Zoznam je nepovinný a mimo repa: `skilly/zakazane-tvary.txt` v lokálnom dátovom adresári, alebo voľba `-Tvary`. Keď chýba, kontrola ho preskočí a povie to;
+- **zakázané reťazce** vo všetkých súboroch, ktoré by išli do repa (aj v `docs/` a v menách súborov);
+- **tvary, ktoré do repa nepatria** (napríklad cesty a názvy typické pre tvoj projekt) v `plugins/` a `tests/skusky/`;
 - **odkazy** v `SKILL.md` a skriptoch pluginov: ostávajú v plugine a ukazujú na existujúcu cestu;
 - **premenné prostredia** v skriptoch pluginov: len pevný zoznam z [POKROCILY.md](POKROCILY.md#premenné-prostredia) a [Len pre API](POKROCILY.md#len-pre-api), dve premenné nástrojov repa z [tohto súboru](#premenné-prostredia-nástrojov-repa) a systémové premenné;
 - `plugin.json`, `marketplace.json`, hlavičky `SKILL.md`, sekcie profilu (riadok „Potrebuje z profilu“ menuje len sekcie zo šablóny profilu toho istého pluginu) a poradie sekcií vo vymyslených profiloch;
 - **obrázky** v `obrazky/`: každý je odkázaný aspoň z jedného md v koreni repa, má `<title>` a neobsahuje `<script>`, `<image>` ani odkaz mimo repa;
 - **zhodné kópie** spoločného kódu: `najdi-profil.ps1` je vo všetkých pluginoch ten istý súbor a funkcie `Get-AdresarDat` a `Skry-Tajomstva` majú vo všetkých skriptoch to isté telo.
 
+<details>
+<summary>Zoznamy zakázaných reťazcov a tvarov</summary>
+
+Oba zoznamy sú mimo repa.
+
+- **Zakázané reťazce:** `SKILLY_ZAKAZANE`, inak `skilly/zakazane.txt` v lokálnom dátovom adresári (Windows `%LOCALAPPDATA%`). Jeden reťazec na riadok: mená zákazníka, projektu, interných hostov a osôb, s ktorými pracuješ. Prázdny alebo chýbajúci zoznam je chyba. Hodnoty sa nikdy nevypisujú, hlásenie ukáže len súbor a číslo riadku zoznamu.
+- **Tvary:** `skilly/zakazane-tvary.txt` v lokálnom dátovom adresári, alebo voľba `-Tvary`. Zoznam je nepovinný. Keď chýba, kontrola ho preskočí a povie to.
+
+</details>
+
 Dočasnú výnimku pre jeden súbor dáš len voľbou `-Vynimky <súbor>`. V súbore je jeden riadok na výnimku, `cesta` alebo `cesta | kontrola` (`zakazane`, `tvary`, `odkazy`, `premenne`). Bez voľby kontrola žiadne výnimky nemá.
 
-Offline testy skriptov (adaptéry, `kontrola.ps1`, `scenar.ps1`, `zbal-session`, `vlastny-plugin`) bežia bez tokenov a bez siete, proti falošným serverom a atrapám príkazov. Trvajú niekoľko minút:
+Offline testy skriptov (adaptéry, `kontrola.ps1`, `scenar.ps1`, `zbal-session`, `vlastny-plugin`) bežia bez tokenov a bez siete, proti falošným serverom a atrapám príkazov. Trvajú od niekoľkých minút po desiatky minút, podľa toho, ako rýchlo na počítači štartuje `pwsh`. Púšťaj ich na pozadí:
 
 ```powershell
 pwsh -NoProfile -File tests/adaptery.ps1

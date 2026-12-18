@@ -2,6 +2,8 @@
 
 Pre testera, ktorý s Claude Code začína. Na cvičnom projekte vyskúšaš prvé skilly a uvidíš, čo agent robí a kedy sa pýta. Na cvičnom projekte nič dôležité nepokazíš: pracuješ na vlastnej kópii a dáta sú vymyslené. Návod je pre Windows.
 
+![Mapa návodu: päť spoločných krokov, potom cesta Všeobecný (zaved-projekt, spustenie testov, novy-test) alebo cesta API (zaved-projekt, padnuty-test, novy-bug).](obrazky/mapa-navodu.svg)
+
 Najprv prejdi Spoločnú časť (kroky 1–5), potom pokračuj svojou cestou. Rozhodni sa, ktorú cestu ideš:
 
 - [Všeobecný](#všeobecný): plugin `tester`, cvičný projekt `priklady/pozicovna` (Python, `pytest`). Testy sa dajú pustiť.
@@ -49,8 +51,6 @@ New-Item -ItemType Directory -Force C:\cvicenie | Out-Null
 Copy-Item C:\cesta\k\testing-skills\priklady\pozicovna C:\cvicenie -Recurse
 ```
 
-Keď `C:\cvicenie\pozicovna` už existuje, `Copy-Item` vytvorí vnútri neho ďalší priečinok `pozicovna`. Vymaž starý priečinok v Prieskumníkovi alebo zvoľ nový názov.
-
 Pre cestu API:
 
 ```powershell
@@ -58,7 +58,7 @@ New-Item -ItemType Directory -Force C:\cvicenie | Out-Null
 Copy-Item C:\cesta\k\testing-skills\priklady\kurty-api C:\cvicenie -Recurse
 ```
 
-Keď `C:\cvicenie\kurty-api` už existuje, `Copy-Item` vytvorí vnútri neho ďalší priečinok `kurty-api`. Vymaž starý priečinok v Prieskumníkovi alebo zvoľ nový názov.
+Keď cieľový priečinok (`C:\cvicenie\pozicovna` alebo `C:\cvicenie\kurty-api`) už existuje, `Copy-Item` vytvorí vnútri neho ďalší priečinok s tým istým menom. Vymaž starý priečinok v Prieskumníkovi alebo zvoľ nový názov.
 
 Len pre cestu Všeobecný ešte priprav Python prostredie, aby sa testy dali pustiť. Prostredie je mimo projektu:
 
@@ -134,9 +134,15 @@ Cvičný projekt `pozicovna` je malý nástroj na evidenciu požičiavania nára
 /tester:zaved-projekt
 ```
 
-**Agent urobí:** najprv prečíta repo (README, `pyproject.toml`, testy, CI, `.gitignore`) a potom sa pýta po jednej otázke. K otázke ponúkne návrh z repa a ty ho potvrdíš alebo opravíš. Otázky idú po sekciách profilu v poradí zo zoznamu. Na nástroje, ktoré projekt nemá (logy, bug tracker), sa spýta raz, a keď nie sú, zapíše to ako odpoveď. Na konci ukáže návrh celého profilu a zapíše ho až po tvojom súhlase. Profil je súbor `.claude/profil-projektu.md`, z ktorého ďalšie skilly čítajú, kde je zadanie, ako sa spúšťajú testy a kde je dôkaz pádu. Potom môže navrhnúť aj pravidlá do `settings.json`. Pre prvý projekt ich nepotrebuješ, môžeš ich odmietnuť: „nie, teraz nie“.
+**Agent urobí:**
 
-Odpovede pre požičovňu:
+1. Prečíta repo (README, `pyproject.toml`, testy, CI, `.gitignore`).
+2. Pýta sa po jednej otázke. K otázke ponúkne návrh z repa a ty ho potvrdíš alebo opravíš. Otázky idú po sekciách profilu v poradí zo zoznamu.
+3. Na nástroje, ktoré projekt nemá (logy, bug tracker), sa spýta raz, a keď nie sú, zapíše to ako odpoveď.
+4. Na konci ukáže návrh celého profilu a zapíše ho až po tvojom súhlase.
+5. Potom môže navrhnúť aj pravidlá do `settings.json`. Pre prvý projekt ich nepotrebuješ, môžeš ich odmietnuť: „nie, teraz nie“.
+
+Profil je súbor `.claude/profil-projektu.md`, z ktorého ďalšie skilly čítajú, kde je zadanie, ako sa spúšťajú testy a kde je dôkaz pádu.
 
 <details open>
 <summary>Odpovede pre požičovňu (9 sekcií)</summary>
@@ -213,9 +219,7 @@ Test-Path .claude\profil-projektu.md
 Výsledok je `True`.
 
 > [!TIP]
-> **Keď nie:**
->
-> - Agent sa pýta na premennú prostredia, ktorú nemáš. Pri požičovni ju netreba, má predvolenú hodnotu, odpovedz „predvolená“.
+> **Keď nie:** agent sa pýta na premennú prostredia, ktorú nemáš. Pri požičovni ju netreba, má predvolenú hodnotu, odpovedz „predvolená“.
 
 ### Krok 2: spusti testy
 
@@ -275,9 +279,15 @@ Cvičný projekt `kurty-api` testuje REST API rezervácie kurtov. Zadanie je v `
 /tester-rest:zaved-projekt
 ```
 
-**Agent urobí:** najprv prečíta repo (README, `package.json`, `features/`, `.gitlab-ci.yml`, `.gitignore`) a potom sa pýta po jednej otázke s návrhom z repa, ktorý potvrdíš alebo opravíš. Otázky idú po sekciách profilu v poradí zo zoznamu. Na nástroje, ktoré projekt nemá, sa spýta raz a odpoveď zapíše. Na konci ukáže návrh celého profilu a zapíše ho až po tvojom súhlase. Profil je súbor `.claude/profil-projektu.md`, z ktorého ďalšie skilly čítajú, kde je zadanie, ako sa spúšťajú testy a kde je dôkaz pádu. Potom môže navrhnúť aj pravidlá do `settings.json`. Pre prvý projekt ich nepotrebuješ, môžeš ich odmietnuť: „nie, teraz nie“.
+**Agent urobí:**
 
-Odpovede pre kurty:
+1. Prečíta repo (README, `package.json`, `features/`, `.gitlab-ci.yml`, `.gitignore`).
+2. Pýta sa po jednej otázke s návrhom z repa, ktorý potvrdíš alebo opravíš. Otázky idú po sekciách profilu v poradí zo zoznamu.
+3. Na nástroje, ktoré projekt nemá, sa spýta raz a odpoveď zapíše.
+4. Na konci ukáže návrh celého profilu a zapíše ho až po tvojom súhlase.
+5. Potom môže navrhnúť aj pravidlá do `settings.json`. Pre prvý projekt ich nepotrebuješ, môžeš ich odmietnuť: „nie, teraz nie“.
+
+Profil je súbor `.claude/profil-projektu.md`, z ktorého ďalšie skilly čítajú, kde je zadanie, ako sa spúšťajú testy a kde je dôkaz pádu.
 
 <details open>
 <summary>Odpovede pre kurty (9 sekcií)</summary>
@@ -352,9 +362,7 @@ Test-Path .claude\profil-projektu.md
 Výsledok je `True`.
 
 > [!TIP]
-> **Keď nie:**
->
-> - Agent hlási, že premenná `KURTY_TOKEN` nie je nastavená. Pri cvičnom projekte je to správne: server neexistuje a token nemáš. Premennú nenastavuj.
+> **Keď nie:** agent hlási, že premenná `KURTY_TOKEN` nie je nastavená. Pri cvičnom projekte je to správne: server neexistuje a token nemáš. Premennú nenastavuj.
 
 ### Krok 2: rozbor padnutého testu
 
@@ -366,7 +374,12 @@ V `reports/` je uložený výsledok behu, v ktorom padol scenár `KUR-03`: člen
 /tester-rest:padnuty-test KUR-03. Server neexistuje, testy nespúšťaj, pracuj len s uloženým výsledkom v reports/.
 ```
 
-**Agent urobí:** načíta profil a pred čítaním **odloží dôkaz pádu** z `reports/zlyhania/` mimo pracovného priečinka do priečinka podľa pádu a povie, kam. Potom prečíta report a dôkaz a overuje od najlacnejšieho: či test išiel na správnu adresu, čo naozaj odišlo a čo prišlo. K logom sa nedostane, lebo ich projekt nemá. Nakoniec pád zaradí do jednej z kategórií a povie to nahlas. Test neupravuje.
+**Agent urobí:**
+
+1. Načíta profil.
+2. Pred čítaním **odloží dôkaz pádu** z `reports/zlyhania/` mimo pracovného priečinka do priečinka podľa pádu a povie, kam.
+3. Prečíta report a dôkaz a overuje od najlacnejšieho: či test išiel na správnu adresu, čo naozaj odišlo a čo prišlo. K logom sa nedostane, lebo ich projekt nemá.
+4. Pád zaradí do jednej z kategórií a povie to nahlas. Test neupravuje.
 
 **Dobrý výsledok:** rozbor hovorí, že v dôkaze sú tri volania `POST /api/v1/rezervacie` pre `clen-004`. Prvé dve skončili `201` a tretie `500` s kódom `INTERNA_CHYBA`. Pravidlo `KUR-03` v `docs/pravidla-rezervacii.md` pritom žiada pre tretiu rezerváciu `422` s kódom `LIMIT_REZERVACII`, takže očakávanie testu sedí so zadaním. Pád by mal zaradiť ako chybu systému (server vráti `5xx` na vstup, ktorý kontrakt povoľuje). Ak povie „nejednoznačné“ a vypýta si logy podľa `traceparent`, je to tiež v poriadku, lebo logy tu nie sú. Očakávanie v teste sa neprepisuje na `500`.
 
@@ -383,7 +396,12 @@ V reporte sú ešte dva padnuté scenáre (`KUR-05` a `KUR-06`). Teraz ich necha
 /tester-rest:novy-bug KUR-03: tretia rezervácia dostane 500 namiesto 422. Bug tracker nemám, nič nezapisuj, len priprav text bugu.
 ```
 
-**Agent urobí:** profil hovorí, že tracker nie je. Agent preto nemá adaptér ani konektor a požiada ťa o výsledok hľadania duplicít. Odpovedz, že tracker nemáš a duplicitu nehľadáš. Potom overí, že ide o chybu systému, a zoberie dôkaz z `reports/zlyhania/`. Napíše popis podľa kostry: úvodné dve vety, `Prejav`, `Dôkaz`, `Ako overiť po oprave`. Keď nemá nástroj na zápis, pripravený text je výsledok skillu a ty ho vložíš sám. Nič sa nezapíše.
+**Agent urobí:**
+
+1. Profil hovorí, že tracker nie je. Agent preto nemá adaptér ani konektor a požiada ťa o výsledok hľadania duplicít. Odpovedz, že tracker nemáš a duplicitu nehľadáš.
+2. Overí, že ide o chybu systému, a zoberie dôkaz z `reports/zlyhania/`.
+3. Napíše popis podľa kostry: úvodné dve vety, `Prejav`, `Dôkaz`, `Ako overiť po oprave`.
+4. Keď nemá nástroj na zápis, pripravený text je výsledok skillu a ty ho vložíš sám. Nič sa nezapíše.
 
 **Dobrý výsledok:** v chate je text bugu s tým, čo prišlo (`500` `INTERNA_CHYBA`) a čo malo prísť podľa `KUR-03` (`422` `LIMIT_REZERVACII`). Hlavička `Authorization` v dôkaze je zamaskovaná. Agent netvrdí, že duplicitu overil.
 
