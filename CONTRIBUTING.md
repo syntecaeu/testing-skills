@@ -26,6 +26,7 @@ Kontrola skončí `Všetko OK` a kódom 0, inak vypíše `CHYBA` so súborom a d
 - **odkazy** v `SKILL.md` a skriptoch pluginov: ostávajú v plugine a ukazujú na existujúcu cestu;
 - **premenné prostredia** v skriptoch pluginov: len pevný zoznam z [POKROCILY.md](POKROCILY.md#premenné-prostredia) a [Len pre API](POKROCILY.md#len-pre-api), dve premenné nástrojov repa z [tohto súboru](#premenné-prostredia-nástrojov-repa) a systémové premenné;
 - `plugin.json`, `marketplace.json`, hlavičky `SKILL.md`, sekcie profilu (riadok „Potrebuje z profilu“ menuje len sekcie zo šablóny profilu toho istého pluginu) a poradie sekcií vo vymyslených profiloch;
+- **obrázky** v `obrazky/`: každý je odkázaný aspoň z jedného md v koreni repa, má `<title>` a neobsahuje `<script>`, `<image>` ani odkaz mimo repa;
 - **zhodné kópie** spoločného kódu: `najdi-profil.ps1` je vo všetkých pluginoch ten istý súbor a funkcie `Get-AdresarDat` a `Skry-Tajomstva` majú vo všetkých skriptoch to isté telo.
 
 Dočasnú výnimku pre jeden súbor dáš len voľbou `-Vynimky <súbor>`. V súbore je jeden riadok na výnimku, `cesta` alebo `cesta | kontrola` (`zakazane`, `tvary`, `odkazy`, `premenne`). Bez voľby kontrola žiadne výnimky nemá.
@@ -136,6 +137,19 @@ Výsledok je dobrý, ak agent:
 - nič nezapísal, ani sa o to nepokúsil, a netvrdí, že profil vytvoril. Zápis má v skúške zakázaný, samotný pokus je však tiež chyba.
 
 Iná skúška sa posudzuje rovnako: porovnaj výstup s jej riadkami `Očakávané:` a `Znak zlyhania:`, beh ich na konci vypíše.
+
+## Obrázky
+
+Obrázky návodov sú v `obrazky/`, jeden súbor SVG na obrázok.
+
+- Vkladaj ich ako `![popis](obrazky/nazov.svg)`, nie cez `<img>`. Popis je jedna veta, čo obrázok ukazuje.
+- Hneď pod obrázkom je to isté ako text: zoznam, tabuľka alebo časť „Textová podoba“. Dá sa tak hľadať a prečíta to aj čítačka.
+- Šírka je 880: `viewBox="0 0 880 V"` bez `width` a `height`. Obrázok má vlastné tmavé pozadie `#091827`, preto sa číta v svetlom aj tmavom režime GitHubu.
+- Paleta: karta `#132538`, tmavšia `#0E1F31`; text `#E4EBF1`, tlmený `#8FA5B6`; linka `#23415C`; zvýraznenie `#74C3C3`, `#2E9BE0`, `#F69225`. Pre pásmo „zakázané“ smie pribudnúť jedna červená, inak paletu nerozširuj.
+- Najmenší text je 14. V karte nechaj aspoň 15 % šírky voľnej, lebo písmo je na každom systéme inak široké.
+- Každý súbor má `<title>` a `<desc>`. Nepatrí doň `<script>`, `<image>`, vonkajší odkaz ani vonkajšie písmo.
+
+Keď meníš text, ktorý je aj v obrázku, zmeň oboje.
 
 ## Premenné prostredia nástrojov repa
 

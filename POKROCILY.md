@@ -23,6 +23,20 @@ Vzory s oprávneniami na skopírovanie do `.claude/` projektu sú v priečinku `
 
 ## Pojmy
 
+| Pojem | Jednou vetou |
+|-------|--------------|
+| Profil projektu | súbor `.claude/profil-projektu.md` v repe testovaného projektu s faktami, ktoré skilly potrebujú a ktoré sa nedajú vyčítať z kódu |
+| Dôkaz po behu | sekcia profilu: čo po behu testu ostane na disku ako dôkaz pádu, kde to je a čo to prepíše |
+| Vrstva technológie | vety, ktoré platia len pre jeden typ systému |
+| Vrstva frameworku | pasce konkrétneho testovacieho frameworku, napríklad čo framework robí po páde kroku |
+| Adaptér | skript `adaptery/<nástroj>/<nástroj>.ps1`, cez ktorý skill hovorí s nástrojom: so systémom logov, bug trackerom alebo CI |
+| Skúška skillu | testovací prípad pre skill |
+
+Kód ukončenia adaptéra povie skillu, čo sa stalo: `0` v poriadku, `1` chýba nastavenie, `2` prihlásenie odmietnuté, `3` nástroj nedostupný alebo záznam sa nenašiel, `4` akcia nie je implementovaná.
+
+<details>
+<summary>Podrobnosti k pojmom</summary>
+
 **Profil projektu** je súbor `.claude/profil-projektu.md` v repe testovaného projektu. Sú v ňom fakty, ktoré skilly potrebujú a ktoré sa nedajú vyčítať z kódu: kde je zadanie, kde sú testy, ako sa spúšťajú, kde je dôkaz po behu, logy, bug tracker, CI, prostredia a pasce. Vytvorí ho `zaved-projekt` otázkami po jednej. Skill ho hľadá od aktuálneho priečinka nahor, premenná `TEST_PROFIL` ho prebije. Každý skill na začiatku povie, ktoré sekcie profilu potrebuje. Keď sekcia chýba, skill sa raz spýta, odpoveď použije a zápis do profilu navrhne. Zapíše ho až po súhlase. Nehádá.
 
 **Dôkaz po behu** je sekcia profilu: čo po behu testu ostane na disku ako dôkaz pádu (report, odoslaná požiadavka a odpoveď, snímka), kde to je a čo to prepíše. `padnuty-test` dôkaz najprv odloží mimo pracovného priečinka behu, lebo ďalší beh by ho prepísal.
@@ -31,9 +45,11 @@ Vzory s oprávneniami na skopírovanie do `.claude/` projektu sú v priečinku `
 
 **Vrstva frameworku** sú pasce konkrétneho testovacieho frameworku, napríklad čo framework robí po páde kroku. Sú v samostatnom súbore `frameworky/<framework>.md` v skilloch `padnuty-test` a `novy-test`, aby sa dal framework vymeniť. V `tester-rest` je to Cucumber.
 
-**Adaptér** je skript `adaptery/<nástroj>/<nástroj>.ps1`, cez ktorý skill hovorí s nástrojom: so systémom logov, bug trackerom alebo CI. Skill ho volá vždy rovnako, nástroj za ním sa dá vymeniť. Prihlasovacie údaje berie z premenných prostredia alebo z uloženej session a nikdy ich nevypíše. Kód ukončenia povie skillu, čo sa stalo: `0` v poriadku, `1` chýba nastavenie, `2` prihlásenie odmietnuté, `3` nástroj nedostupný alebo záznam sa nenašiel, `4` akcia nie je implementovaná. Keď adaptér chýba, skill použije konektor (MCP) k tomu istému nástroju alebo požiada testera o výpis.
+**Adaptér** je skript `adaptery/<nástroj>/<nástroj>.ps1`, cez ktorý skill hovorí s nástrojom: so systémom logov, bug trackerom alebo CI. Skill ho volá vždy rovnako, nástroj za ním sa dá vymeniť. Prihlasovacie údaje berie z premenných prostredia alebo z uloženej session a nikdy ich nevypíše. Keď adaptér chýba, skill použije konektor (MCP) k tomu istému nástroju alebo požiada testera o výpis.
 
 **Skúška skillu** je testovací prípad pre skill. Týka sa toho, kto skilly upravuje, preto je popísaná v [`CONTRIBUTING.md`](CONTRIBUTING.md#skúška-skillu).
+
+</details>
 
 ## Príprava
 
@@ -47,7 +63,9 @@ Agent sám vie len čítať a písať súbory. Pomocníkom testera je až vtedy,
 | REST API | tester a jeho kód (testy, skripty skillov, CI) | osobný token v premennej prostredia | deterministické volania: stane sa presne to, čo je v kóde |
 | Skript (adaptér) | agent aj tester, lokálne | token alebo uložená session | opakované kroky: stiahnutie logov, overenie opravy |
 
-- Zle nastavené pripojenie nezlyhá nahlas. Vyzerá ako chyba niečoho iného: timeout, 401 alebo „neexistujúci tiket“. Každý adaptér má preto `-Kontrola`, ktorá overí nastavenie bez vypísania hodnôt.
+> [!WARNING]
+> Zle nastavené pripojenie nezlyhá nahlas. Vyzerá ako chyba niečoho iného: timeout, 401 alebo „neexistujúci tiket“. Každý adaptér má preto `-Kontrola`, ktorá overí nastavenie bez vypísania hodnôt.
+
 - Lokálny MCP server pridaj cez `claude mcp add -s user` a over cez `claude mcp list`. Server pridaný bez `-s user` v inom projekte nevidno.
 - Trvalo nastavenú premennú prostredia vidia až nové okná. Po zmene reštartuj terminál aj aplikáciu.
 
@@ -64,6 +82,8 @@ Agent ho načíta pri každom štarte. Patria doň pravidlá a pasce, ktoré sa 
 ## Oprávnenia a auto mode
 
 ### Pásma podľa vratnosti
+
+![Štyri pásma oprávnení pod sebou: čítanie bez pýtania, zápis do repozitára lokálne bez pýtania, von z počítača sa vždy pýta, nezvratné je zakázané.](obrazky/pasma-opravneni.svg)
 
 | Pásmo | Príklady | Režim |
 |-------|----------|-------|
@@ -103,10 +123,17 @@ flowchart LR
 
 Pravidlá, ktoré sa osvedčili:
 
+**Čo kam patrí**
+
 - **Do `allow` nedávaj príkazy, ktoré vedia spúšťať alebo zapisovať čokoľvek**: `sed`, `awk`, `xargs`, `python -c`, `bash -c`. `allow` obíde klasifikátor, takže `xargs rm -rf` by prešiel, hoci `rm -rf *` je v `deny`.
 - **Čo musí človek potvrdiť, patrí do `ask`, nie len „mimo `allow`“.** Mimo zoznamov to v auto mode rozhodne klasifikátor. `ask` vynúti otázku vždy a prebije aj širšie `allow`.
-- **`deny` je poistka proti omylu, nie bezpečnostná hranica.** Pravidlo porovnáva text príkazu a ten istý príkaz sa dá napísať viacerými spôsobmi. Čo agent nesmie dosiahnuť nikdy, na to nemá mať účet ani token práva.
 - **V `allow` musí byť cesta k skriptu celá.** `*` zastúpi ľubovoľný text aj s medzerami a `..`, takže pravidlo so `*` v ceste pustí aj cudzí skript.
+
+> [!WARNING]
+> **`deny` je poistka proti omylu, nie bezpečnostná hranica.** Pravidlo porovnáva text príkazu a ten istý príkaz sa dá napísať viacerými spôsobmi. Čo agent nesmie dosiahnuť nikdy, na to nemá mať účet ani token práva.
+
+**Ako sa pravidlá píšu**
+
 - `*` môže byť aj v strede pravidla: `Bash(find *)` v `allow` a `Bash(find * -exec*)`, `Bash(find * -delete*)` v `ask`.
 - Pravidlá píš pre každý shell zvlášť: `Bash(git push*)` aj `PowerShell(git push*)`.
 - Pravidlá rozlišujú veľké a malé písmená. Skript PowerShellu ich nerozlišuje, preto sa čítacie akcie adaptéra povoľujú menovite a nie „všetko okrem zápisu“.
@@ -129,9 +156,14 @@ Ak už projekt taký súbor má, prenes doň len pravidlá a celý ho neprepisuj
 
 JSON nedovolí komentár, preto je vysvetlenie tu:
 
+<details>
+<summary>Čo presne je vo vzoroch</summary>
+
 - **`allow`**: čítacie príkazy `git` (`status`, `log`, `diff`, `show`, `blame`, `ls-files`) a v osobnom súbore skripty skillov. V `tester-rest` navyše adaptéry logov a CI (vedia len čítať) a z adaptéra Jira len čítacie akcie `-Kontrola`, `najdi`, `precitaj` a `polia`. Priame príkazy `glab` tam zámerne nie sú: dá sa im podstrčiť cudzia adresa servera, adaptér ju kontroluje.
 - **`ask`**: `git commit`, `git push`, zahodenie lokálnych zmien (`git checkout --`, `git restore`) a čítanie `.env` cez `git`. V `tester-rest` navyše zápis adaptérom Jira (`zapis`, aj nanečisto), zápisové príkazy `glab` (`ci run`, `ci retry`, `ci cancel`, `ci trigger`, `mr create`, `mr merge`, `mr approve`, `mr note`, `mr update`, `mr close`, `mr reopen`) a `glab api`.
 - **`deny`**: prepísanie a mazanie vzdialenej vetvy, `git reset --hard`, `git clean`, `git branch -D`, prepínače `git --no-index` a `--output` (čítajú a píšu mimo repa), `rm -rf` a `Remove-Item -Recurse` v bežných zápisoch, čítanie `.env` a `~/.ssh/`. V `tester-rest` aj `glab ci delete`, `glab mr delete`, `glab repo delete` a výpis tokenu cez `glab auth status`.
+
+</details>
 
 Na čo myslieť:
 
@@ -152,6 +184,8 @@ Pri každej otázke agent znova číta celý rozhovor: pamäť, konverzáciu aj 
 
 Dlhá práca sa do jednej session nezmestí a `/compact` stráca informácie: vložené výpisy skráti a z rozhodnutí ostane čo, nie prečo. Skill `zbal-session` preto zapíše na disk žiadosti doslova, rozhodnutia s dôvodmi, zistenia, slepé uličky a ďalší krok. Tokeny a heslá pri tom maskuje. Zápisy sa reťazia: každý odkazuje na predošlý.
 
+![Pripomienka pri 125 tisíc tokenoch, skill zbal-session a zápis na disku; z neho dve cesty: „pokračuj v novej session“ a „nájdi posledný zápis“.](obrazky/zbal-session-dve-cesty.svg)
+
 | | „pokračuj v novej session“ | „nájdi posledný zápis“ |
 |---|---|---|
 | Kedy | chcem pokračovať hneď, stará session ešte beží | vraciam sa neskôr, stará session je zavretá |
@@ -165,7 +199,10 @@ Oba pluginy majú v priečinku `hooks/` dva hooky, ktoré sa zapnú spolu s plug
 
 Hooky potrebujú `pwsh` v `PATH`. Vyskúšané sú s Claude Code 2.1.327, staršie verzie overené nie sú. Keby boli v projekte zapnuté oba pluginy, bežal by každý hook dvakrát, preto [jeden plugin cez `enabledPlugins`](#jeden-plugin-v-projekte).
 
-Zápisy sú v priečinku `ZAPISY_DIR`, inak v `skilly/zapisy` v lokálnom dátovom adresári (Windows `%LOCALAPPDATA%`, inde `$XDG_DATA_HOME` alebo `~/.local/share`). Nie v synchronizovanom priečinku. Zápisy, výpisy logov a zálohy tiketov sa samy nemažú a môžu obsahovať citlivé údaje: maskovanie pozná len bežné tvary tokenov a hesiel. Priečinok `skilly` občas prezri a staré súbory zmaž.
+Zápisy sú v priečinku `ZAPISY_DIR`, inak v `skilly/zapisy` v lokálnom dátovom adresári (Windows `%LOCALAPPDATA%`, inde `$XDG_DATA_HOME` alebo `~/.local/share`). Nie v synchronizovanom priečinku.
+
+> [!WARNING]
+> Zápisy, výpisy logov a zálohy tiketov sa samy nemažú a môžu obsahovať citlivé údaje: maskovanie pozná len bežné tvary tokenov a hesiel. Priečinok `skilly` občas prezri a staré súbory zmaž.
 
 Voliteľne: skill po zbalení `/compact` nenúti ani nezakazuje. Kto compact nepoužíva, pokračuje v novej session a zápis si v nej nájde („nájdi posledný zápis“). Agentovi môže dať do `CLAUDE.md` projektu pokyn „po zbalení session `/compact` neponúkaj“.
 
@@ -217,7 +254,10 @@ Repozitár je verejný. Nepatria doň:
 - heslá, API kľúče a tokeny,
 - interné dokumenty, osobné údaje ani reálne dáta z testovaných systémov.
 
-Token je heslo. Patrí len do premennej prostredia, nikdy do konfiguračného súboru, profilu projektu, skillu, chatu ani poznámok. Adaptér token nikdy nevypíše a agent sa naň nepýta: keď chýba, adaptér pomenuje premennú a tester ju nastaví vo svojom termináli. V skilloch a príkladoch používaj zástupné hodnoty (`<vasa-jira>.atlassian.net`, `<gitlab-host>`). Pri úniku token hneď zneplatni a vytvor nový. Build logy a výpisy z behov pred zdieľaním skontroluj, tokeny a identifikátory sa do nich dostanú aj samy.
+> [!IMPORTANT]
+> Token je heslo. Patrí len do premennej prostredia, nikdy do konfiguračného súboru, profilu projektu, skillu, chatu ani poznámok.
+
+Adaptér token nikdy nevypíše a agent sa naň nepýta: keď chýba, adaptér pomenuje premennú a tester ju nastaví vo svojom termináli. V skilloch a príkladoch používaj zástupné hodnoty (`<vasa-jira>.atlassian.net`, `<gitlab-host>`). Pri úniku token hneď zneplatni a vytvor nový. Build logy a výpisy z behov pred zdieľaním skontroluj, tokeny a identifikátory sa do nich dostanú aj samy.
 
 ## Premenné prostredia
 
@@ -233,11 +273,20 @@ Skripty pluginov čítajú z nastavenia testera len premenné z tejto časti a z
 
 Táto časť platí pre plugin `tester-rest`. Má tri adaptéry. Každý je skript `adaptery/<nástroj>/<nástroj>.ps1` a skill ho volá cez `pwsh`.
 
-| Adaptér | Skill | Čo vie | Čo sa vždy pýta |
-|---------|-------|--------|-----------------|
-| Jira Cloud (`jira-cloud.ps1`) | `novy-bug` | hľadať tikety, čítať tiket s komentármi, vypísať povinné polia, založiť tiket, prepísať popis, pridať komentár | každý zápis (`zapis`); najprv ho spustí nanečisto a ukáže návrh, naozaj zapíše až po tvojom súhlase (`-Potvrdene`) |
-| Loki (`loki.ps1`) | `najdi-logy` | stiahnuť logy podľa korelačného identifikátora cez Grafanu; maskuje tajomstvá a dlhé riadky skráti | nič, len číta |
-| GitLab CI (`gitlab-ci.ps1`) | `ci-stav` | zoznam otvorených merge requestov, stav pipeline podľa ID, merge requestu alebo vetvy, koniec logu jobu | zápis adaptér nemá: opätovné spustenie pipeline, zrušenie, zlúčenie ani komentár nespustí bez tvojho súhlasu (priamo príkazom `glab`) |
+**Jira Cloud (`jira-cloud.ps1`)**, skill `novy-bug`
+
+- Vie: hľadať tikety, čítať tiket s komentármi, vypísať povinné polia, založiť tiket, prepísať popis, pridať komentár
+- Vždy sa pýta: každý zápis (`zapis`); najprv ho spustí nanečisto a ukáže návrh, naozaj zapíše až po tvojom súhlase (`-Potvrdene`)
+
+**Loki (`loki.ps1`)**, skill `najdi-logy`
+
+- Vie: stiahnuť logy podľa korelačného identifikátora cez Grafanu; maskuje tajomstvá a dlhé riadky skráti
+- Vždy sa pýta: nič, len číta
+
+**GitLab CI (`gitlab-ci.ps1`)**, skill `ci-stav`
+
+- Vie: zoznam otvorených merge requestov, stav pipeline podľa ID, merge requestu alebo vetvy, koniec logu jobu
+- Vždy sa pýta: zápis adaptér nemá: opätovné spustenie pipeline, zrušenie, zlúčenie ani komentár nespustí bez tvojho súhlasu (priamo príkazom `glab`)
 
 Prechod stavu tiketu, priradenie a prílohy Jira adaptér nemá. Agent ich po tvojom súhlase urobí cez konektor (MCP), ak je pripojený, inak ti povie, čo urobiť ručne.
 

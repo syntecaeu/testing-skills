@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 390" role="img" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">
+<title>Ktorý skill kedy</title>
+<desc>Postup v práci: zadanie, skill novy-test, beh. Keď beh padne: skill padnuty-test, podľa potreby najdi-logy; pri chybe systému skill novy-bug, potom oprava a retest cez novy-bug. Spodný pás: zaved-projekt raz na začiatku, zbal-session kedykoľvek, keď kontext rastie.</desc>
+<rect x="0" y="0" width="880" height="390" rx="14" fill="#091827"/>
+<text x="32" y="46" font-size="20" font-weight="600" fill="#E4EBF1">Ktorý skill kedy</text>
+
+<text x="32" y="84" font-size="14" fill="#8FA5B6">Postup v práci</text>
+<g>
+<rect x="32" y="96" width="240" height="64" rx="8" fill="#0E1F31" stroke="#23415C" stroke-width="1"/>
+<text x="48" y="122" font-size="16" font-weight="600" fill="#E4EBF1">zadanie</text>
+<text x="48" y="146" font-size="14" fill="#8FA5B6">zdroj pravdy</text>
+<rect x="320" y="96" width="240" height="64" rx="8" fill="#132538"/>
+<text x="336" y="122" font-size="16" font-weight="600" fill="#74C3C3">novy-test</text>
+<text x="336" y="146" font-size="14" fill="#8FA5B6">nový alebo zmenený test</text>
+<rect x="608" y="96" width="240" height="64" rx="8" fill="#0E1F31" stroke="#23415C" stroke-width="1"/>
+<text x="624" y="122" font-size="16" font-weight="600" fill="#E4EBF1">beh</text>
+<text x="624" y="146" font-size="14" fill="#8FA5B6">spustenie a vyhodnotenie</text>
+</g>
+<g font-size="16" fill="#8FA5B6" text-anchor="middle">
+<text x="296" y="134">→</text>
+<text x="584" y="134">→</text>
+</g>
+
+<text x="32" y="196" font-size="14" fill="#8FA5B6">Keď beh padne</text>
+<g>
+<rect x="32" y="208" width="168" height="84" rx="8" fill="#132538"/>
+<text x="48" y="236" font-size="16" font-weight="600" fill="#74C3C3">padnuty-test</text>
+<text x="48" y="260" font-size="14" fill="#8FA5B6">podľa potreby</text>
+<text x="48" y="280" font-size="14" font-weight="600" fill="#74C3C3">najdi-logy</text>
+<rect x="248" y="208" width="168" height="84" rx="8" fill="#132538"/>
+<text x="264" y="236" font-size="16" font-weight="600" fill="#74C3C3">novy-bug</text>
+<text x="264" y="260" font-size="14" fill="#8FA5B6">pri chybe systému</text>
+<rect x="464" y="208" width="168" height="84" rx="8" fill="#0E1F31" stroke="#23415C" stroke-width="1"/>
+<text x="480" y="236" font-size="16" font-weight="600" fill="#E4EBF1">oprava</text>
+<text x="480" y="260" font-size="14" fill="#8FA5B6">nasadená</text>
+<rect x="680" y="208" width="168" height="84" rx="8" fill="#132538"/>
+<text x="696" y="236" font-size="16" font-weight="600" fill="#E4EBF1">retest</text>
+<text x="696" y="260" font-size="14" fill="#8FA5B6">cez <tspan font-weight="600" fill="#74C3C3">novy-bug</tspan></text>
+</g>
+<g font-size="16" fill="#8FA5B6" text-anchor="middle">
+<text x="224" y="256">→</text>
+<text x="440" y="256">→</text>
+<text x="656" y="256">→</text>
+</g>
+
+<rect x="32" y="314" width="816" height="44" rx="8" fill="#1E2A30" stroke="#8A5A22" stroke-width="1"/>
+<text x="48" y="342" font-size="15" fill="#E4EBF1"><tspan font-weight="600" fill="#F69225">zaved-projekt</tspan> raz na začiatku  ·  <tspan font-weight="600" fill="#F69225">zbal-session</tspan> kedykoľvek, keď kontext rastie</text>
+</svg>

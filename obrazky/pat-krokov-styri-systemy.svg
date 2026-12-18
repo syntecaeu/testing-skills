@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 392" role="img" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">
+<title>Päť krokov testera a štyri systémy</title>
+<desc>Päť krokov práce testera v rade: požiadavka, scenár, beh, bug, retest. Od retestu vedie prerušovaná šípka späť k bugu s popisom „oprava nesedí“. Pod nimi štyri systémy, v ktorých kroky prebiehajú: zadanie, kód a testy, logy, bugy, každý s príkladmi nástrojov. Spodný pás: AI agent dosiahne na všetky štyri, zdroj pravdy je vždy zadanie.</desc>
+<rect x="0" y="0" width="880" height="392" rx="14" fill="#091827"/>
+<text x="32" y="46" font-size="20" font-weight="600" fill="#E4EBF1">Päť krokov, štyri systémy</text>
+
+<g>
+<rect x="32" y="66" width="144" height="72" rx="8" fill="#132538"/>
+<text x="46" y="96" font-size="15" font-weight="600" fill="#74C3C3">1 · Požiadavka</text>
+<text x="46" y="120" font-size="14" fill="#8FA5B6">od analytika</text>
+<rect x="200" y="66" width="144" height="72" rx="8" fill="#132538"/>
+<text x="214" y="96" font-size="15" font-weight="600" fill="#74C3C3">2 · Scenár</text>
+<text x="214" y="120" font-size="14" fill="#8FA5B6">aj negatívny</text>
+<rect x="368" y="66" width="144" height="72" rx="8" fill="#132538"/>
+<text x="382" y="96" font-size="15" font-weight="600" fill="#74C3C3">3 · Beh</text>
+<text x="382" y="120" font-size="14" fill="#8FA5B6">a výsledok</text>
+<rect x="536" y="66" width="144" height="72" rx="8" fill="#132538"/>
+<text x="550" y="96" font-size="15" font-weight="600" fill="#74C3C3">4 · Bug</text>
+<text x="550" y="120" font-size="14" fill="#8FA5B6">keď nesedí</text>
+<rect x="704" y="66" width="144" height="72" rx="8" fill="#132538"/>
+<text x="718" y="96" font-size="15" font-weight="600" fill="#74C3C3">5 · Retest</text>
+<text x="718" y="120" font-size="14" fill="#8FA5B6">po oprave</text>
+</g>
+<g font-size="16" fill="#8FA5B6" text-anchor="middle">
+<text x="188" y="108">→</text>
+<text x="356" y="108">→</text>
+<text x="524" y="108">→</text>
+<text x="692" y="108">→</text>
+</g>
+<path d="M776 138 V146 Q776 152 770 152 H614 Q608 152 608 147" fill="none" stroke="#8FA5B6" stroke-width="1.5" stroke-dasharray="5 4"/>
+<polygon points="608,139 603,148 613,148" fill="#8FA5B6"/>
+<text x="692" y="171" font-size="14" fill="#8FA5B6" text-anchor="middle">oprava nesedí</text>
+
+<text x="32" y="174" font-size="14" fill="#8FA5B6">Každý krok je v inom systéme</text>
+<g>
+<rect x="32" y="188" width="192" height="104" rx="8" fill="#0E1F31" stroke="#23415C" stroke-width="1"/>
+<text x="46" y="214" font-size="16" font-weight="600" fill="#E4EBF1">Zadanie</text>
+<text x="46" y="238" font-size="14" fill="#8FA5B6">Confluence, SharePoint</text>
+<text x="46" y="258" font-size="14" fill="#8FA5B6">Azure DevOps</text>
+<text x="46" y="278" font-size="14" fill="#8FA5B6">modelovací nástroj</text>
+<rect x="240" y="188" width="192" height="104" rx="8" fill="#0E1F31" stroke="#23415C" stroke-width="1"/>
+<text x="254" y="214" font-size="16" font-weight="600" fill="#E4EBF1">Kód a testy</text>
+<text x="254" y="238" font-size="14" fill="#8FA5B6">GitLab, GitHub</text>
+<text x="254" y="258" font-size="14" fill="#8FA5B6">Bitbucket</text>
+<rect x="448" y="188" width="192" height="104" rx="8" fill="#0E1F31" stroke="#23415C" stroke-width="1"/>
+<text x="462" y="214" font-size="16" font-weight="600" fill="#E4EBF1">Logy</text>
+<text x="462" y="238" font-size="14" fill="#8FA5B6">Grafana Loki, Kibana</text>
+<text x="462" y="258" font-size="14" fill="#8FA5B6">Splunk</text>
+<rect x="656" y="188" width="192" height="104" rx="8" fill="#0E1F31" stroke="#23415C" stroke-width="1"/>
+<text x="670" y="214" font-size="16" font-weight="600" fill="#E4EBF1">Bugy</text>
+<text x="670" y="238" font-size="14" fill="#8FA5B6">Jira, Azure Boards</text>
+<text x="670" y="258" font-size="14" fill="#8FA5B6">GitLab Issues</text>
+</g>
+<g stroke="#23415C" stroke-width="1">
+<line x1="128" y1="292" x2="128" y2="316"/>
+<line x1="336" y1="292" x2="336" y2="316"/>
+<line x1="544" y1="292" x2="544" y2="316"/>
+<line x1="752" y1="292" x2="752" y2="316"/>
+</g>
+
+<rect x="32" y="316" width="816" height="44" rx="8" fill="#1E2A30" stroke="#8A5A22" stroke-width="1"/>
+<text x="48" y="344" font-size="15" fill="#E4EBF1"><tspan font-weight="600" fill="#F69225">AI agent</tspan> dosiahne na všetky štyri. Zdroj pravdy je vždy zadanie.</text>
+</svg>

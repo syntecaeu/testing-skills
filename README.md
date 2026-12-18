@@ -21,6 +21,11 @@ Je určený testerom a tímom, ktoré s agentom začínajú. Postupy sú obyčaj
 
 ## Čo tester robí
 
+![Päť krokov práce testera v rade, pod nimi štyri systémy s príkladmi nástrojov a pás s AI agentom, ktorý dosiahne na všetky štyri.](obrazky/pat-krokov-styri-systemy.svg)
+
+<details>
+<summary>Textová podoba</summary>
+
 Tester robí päť krokov:
 
 1. **Požiadavka** – analytik a architekt ju zapíšu.
@@ -28,23 +33,6 @@ Tester robí päť krokov:
 3. **Beh** – spustenie a vyhodnotenie.
 4. **Bug** – keď niečo nesedí.
 5. **Retest** – po oprave zavrieť, alebo znova otvoriť.
-
-```mermaid
-%%{init: {"htmlLabels": false, "markdownAutoWrap": false, "flowchart": {"htmlLabels": false, "wrappingWidth": 1000, "rankSpacing": 139}}}%%
-flowchart LR
-    P["1 · Požiadavka"] --> S["2 · Scenár"] --> B["3 · Beh"] --> G["4 · Bug"] --> R["5 · Retest"]
-    R -. "oprava nesedí" .-> G
-
-    Z[("Zadanie")] -.- P
-    K[("Kód a testy")] -.- S
-    L[("Logy")] -.- B
-    J[("Bugy")] -.- G
-
-    A(["AI agent"]) --- Z
-    A --- K
-    A --- L
-    A --- J
-```
 
 Každý krok je v inom systéme a veľa času padne na hľadanie a prepínanie:
 
@@ -55,7 +43,29 @@ Každý krok je v inom systéme a veľa času padne na hľadanie a prepínanie:
 | Logy | Grafana Loki, Kibana, Splunk |
 | Bugy | Jira, Azure Boards, GitLab Issues |
 
+</details>
+
 Agent dosiahne na všetky štyri miesta. Zdroj pravdy je pritom vždy zadanie, nie posledný beh: očakávanie sa nikdy neprepisuje na nameranú hodnotu, inak test prestane merať.
+
+## Princípy
+
+Osem pravidiel, na ktorých skilly stoja. Podrobne sú v skilloch a v [`POKROCILY.md`](POKROCILY.md).
+
+![Osem princípov práce s AI agentom v testovaní, pri každom heslo a jeden riadok.](obrazky/principy.svg)
+
+<details>
+<summary>Textová podoba</summary>
+
+1. **Token je heslo** – patrí len do premennej prostredia.
+2. **Pravidlo do `CLAUDE.md`, postup do skillu** – práva podľa vratnosti.
+3. **Malý kontext** – hľadaj pred čítaním, nová téma = nová session, dlhú zbaľ.
+4. **Zdroj pravdy je zadanie** – očakávanie sa neprepisuje na nameranú hodnotu.
+5. **Kontrola vstupu pred testom** – očakávaj vlastnosť, nie odpísanú hodnotu.
+6. **Najprv odlož dôkaz** – potom overuj od najlacnejšieho.
+7. **Kandidáta na duplicitu prečítaj celého** – nie len názov.
+8. **Mechanizmus hore** – komponent hovorí, kam oprava patrí.
+
+</details>
 
 ## Ktorý plugin si nainštalovať
 
@@ -79,7 +89,29 @@ Skilly v pluginoch:
 
 Príkazy majú prefix pluginu: `/tester:padnuty-test`, `/tester-rest:padnuty-test`. Agent skill spustí aj sám, keď zadanie zodpovedá jeho popisu.
 
-Postup v práci: zadanie → `novy-test` → beh. Keď beh padne → `padnuty-test` (podľa potreby `najdi-logy`). Pri chybe systému → `novy-bug`, po oprave retest cez `novy-bug`. `zbal-session` kedykoľvek, keď kontext rastie.
+![Ktorý skill kedy: zadanie, novy-test, beh; keď beh padne padnuty-test, novy-bug, oprava a retest; zaved-projekt raz na začiatku, zbal-session kedykoľvek.](obrazky/ktory-skill-kedy.svg)
+
+Postup v práci: `zaved-projekt` raz na začiatku, potom zadanie → `novy-test` → beh. Keď beh padne → `padnuty-test` (podľa potreby `najdi-logy`). Pri chybe systému → `novy-bug`, po oprave retest cez `novy-bug`. `zbal-session` kedykoľvek, keď kontext rastie.
+
+## Dobrý bug
+
+Popis chyby píše skill `novy-bug` podľa kostry. Vedúci číta v zozname len názov a v notifikácii vidno len úvodnú vetu, preto je mechanizmus hore.
+
+![Kostra popisu chyby zhora nadol: názov, úvodná a druhá veta, Prejav, Dôkaz, Ako overiť po oprave; bokom pole Komponent.](obrazky/kostra-bugu.svg)
+
+<details>
+<summary>Textová podoba</summary>
+
+- **Názov:** `<časť systému, verzia> - <čo nefunguje, pomenované mechanizmom, nie príznakom>`.
+- **Úvodná veta:** čo sa deje a aký je mechanizmus. **Druhá veta:** na čom je to zmerané, čo padá dnes a čo je len riziko, a z toho priorita.
+- **`Prejav`:** čo test poslal alebo zavolal a čo systém vrátil; tabuľka variant, očakávané, skutočné.
+- **`Dôkaz`:** najviac dve vety o technike s istotou v zátvorke (dokázané alebo pravdepodobné) a jeden krátky útržok.
+- **`Ako overiť po oprave`:** jedna veta a konkrétny test alebo príkaz.
+- **Pole Komponent:** kam oprava patrí, nie kde to padlo.
+
+</details>
+
+Celá kostra aj s tým, čo do popisu nepatrí, je v [`bug-kostra.md`](plugins/tester/skills/novy-bug/assets/bug-kostra.md).
 
 ## Štruktúra repozitára
 
@@ -95,6 +127,7 @@ settings/
   tester/, tester-rest/           vzory settings.json a settings.local.json na skopírovanie do .claude/ projektu
 tests/                            nástroje repa: kontrola.ps1, adaptery.ps1, scenar.ps1
   skusky/                         skúšky skillov, vymyslené profily, vlastný projekt tímu
+obrazky/                          obrázky k návodom (SVG)
 LICENSE                           Apache License 2.0
 README.md                         rozcestník
 ZACIATOCNIK.md                    prvý projekt krok za krokom

@@ -128,6 +128,17 @@ function Get-Frontmatter([string]$Cesta) {
 function Get-Nadpisy2([string]$Cesta) {
     Get-Content -LiteralPath $Cesta -Encoding utf8 | Where-Object { $_ -match '^## ' } | ForEach-Object { $_.Substring(3).Trim() }
 }
+# Text bez blokov kódu (``` aj ~~~). Používa ho kontrola odkazov v dokumentoch aj kontrola obrázkov.
+function Get-TextBezKodu([string]$Cesta) {
+    $riadky = @(Get-Content -LiteralPath $Cesta -Encoding utf8)
+    $v = New-Object System.Collections.Generic.List[string]
+    $vBloku = $false
+    foreach ($r in $riadky) {
+        if ($r -match '^\s*(```|~~~)') { $vBloku = -not $vBloku; continue }
+        if (-not $vBloku) { $v.Add($r) }
+    }
+    $v
+}
 
 # Pluginy = priečinky v plugins/, skilly = plugins/<plugin>/skills/<skill>.
 $AdresarPluginov = Join-Path $Koren 'plugins'
@@ -263,17 +274,6 @@ Spust-Testy @(
             $rel = Get-RelCesta $_.FullName
             $_.Extension -eq '.md' -and ($rel -notlike '*/*' -or $rel -like 'priklady/*/README.md')
         })
-        # text bez blokov kódu (``` aj ~~~) a bez úryvkov v spätných apostrofoch, ktoré obsahujú odkaz
-        function Get-TextBezKodu([string]$Cesta) {
-            $riadky = @(Get-Content -LiteralPath $Cesta -Encoding utf8)
-            $v = New-Object System.Collections.Generic.List[string]
-            $vBloku = $false
-            foreach ($r in $riadky) {
-                if ($r -match '^\s*(```|~~~)') { $vBloku = -not $vBloku; continue }
-                if (-not $vBloku) { $v.Add($r) }
-            }
-            $v
-        }
         # kotvy nadpisov podľa pravidiel GitHubu; duplicitné nadpisy dostanú -1, -2
         function Get-KotvaGitHub([string]$Nadpis) {
             $k = $Nadpis.ToLowerInvariant().Replace('`', '')
@@ -324,6 +324,29 @@ Spust-Testy @(
                     $rel = Get-RelCesta $cesta
                     Over 'odkazy' $rel (-not (Test-Path -LiteralPath $cesta)) "cvičný projekt obsahuje $zakazany`: $rel"
                 }
+            }
+        }
+    },
+
+    { # obrázky: každý obrazky/*.svg je odkázaný z md v koreni repa, má <title> a nič nenačítava (skript, rastrový obrázok, adresa mimo repa)
+        $obrazky = @(Get-SuboryRepa | Where-Object { (Get-RelCesta $_.FullName) -like 'obrazky/*.svg' })
+        if ($obrazky.Count -gt 0) {
+            # text všetkých md z koreňa repa bez blokov kódu; odkaz v bloku kódu sa neráta
+            $textMd = (@(Get-SuboryRepa | Where-Object { $_.Extension -eq '.md' -and (Get-RelCesta $_.FullName) -notlike '*/*' }) |
+                ForEach-Object { (Get-TextBezKodu $_.FullName) -join "`n" }) -join "`n"
+            foreach ($o in $obrazky) {
+                $rel = Get-RelCesta $o.FullName
+                $obsah = [string](Get-Content -LiteralPath $o.FullName -Raw -Encoding utf8)   # prázdny súbor = prázdny text
+                $odkazany = $textMd.Contains("]($rel")
+                Assert-Rovna $true $odkazany "obrázok $rel je odkázaný z md v koreni repa"
+                Assert-Rovna $true ($obsah -match '<title[\s>]') "obrázok $rel má <title>"
+                Assert-Rovna $false ($obsah -match '<script[\s>/]') "obrázok $rel neobsahuje <script>"
+                Assert-Rovna $false ($obsah -match '<image[\s>/]') "obrázok $rel neobsahuje <image>"
+                # deklarácia menného priestoru (xmlns="…", xmlns:xlink="…") adresu obsahuje, ale nič nenačítava
+                $bezXmlns = [regex]::Replace($obsah, '\bxmlns(?::[\w.-]+)?\s*=\s*("[^"]*"|''[^'']*'')', '')
+                # vonkajší odkaz: adresa so schémou, url() mimo #…, href mimo #…
+                $von = $bezXmlns -match '://' -or $bezXmlns -match 'url\((?!\s*["'']?#)' -or $bezXmlns -match '\bhref\s*=(?!\s*["'']?#)'
+                Assert-Rovna $false $von "obrázok $rel neodkazuje mimo repa"
             }
         }
     },

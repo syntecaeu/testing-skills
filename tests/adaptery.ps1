@@ -1073,6 +1073,80 @@ Spust-Testy @(
         }
         finally { Remove-Item -LiteralPath $s.Zaklad -Recurse -Force -ErrorAction SilentlyContinue }
     },
+    { # kontrola: platný obrázok odkázaný z README.md prejde (deklarácia xmlns nie je vonkajší odkaz)
+        $s = New-StromKontroly
+        try {
+            Add-SuborStromu $s 'obrazky/a.svg' '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 10"><title>T</title></svg>'
+            Add-SuborStromu $s 'README.md' "# Úvod`n`n![x](obrazky/a.svg)`n"
+            $r = Invoke-Kontrola $s
+            Assert-Rovna 0 $r.Kod 'kontrola: platný obrázok s odkazom z README.md -> exit 0'
+            Assert-Obsahuje $r.Vystup 'OK obrázok obrazky/a\.svg neodkazuje mimo repa' 'kontrola: obrázok sa naozaj kontroloval a xmlns neprekáža'
+        }
+        finally { Remove-Item -LiteralPath $s.Zaklad -Recurse -Force -ErrorAction SilentlyContinue }
+    },
+    { # kontrola: obrázok bez odkazu z md sa hlási
+        $s = New-StromKontroly
+        try {
+            Add-SuborStromu $s 'obrazky/a.svg' '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 10"><title>T</title></svg>'
+            Add-SuborStromu $s 'README.md' "# Úvod`n"
+            $r = Invoke-Kontrola $s
+            Assert-Rovna 1 $r.Kod 'kontrola: obrázok bez odkazu -> exit 1'
+            Assert-Obsahuje $r.Vystup 'CHYBA obrázok obrazky/a\.svg je odkázaný' 'kontrola: výstup pomenuje neodkázaný obrázok'
+        }
+        finally { Remove-Item -LiteralPath $s.Zaklad -Recurse -Force -ErrorAction SilentlyContinue }
+    },
+    { # kontrola: odkaz na obrázok len v bloku kódu sa neráta
+        $s = New-StromKontroly
+        try {
+            Add-SuborStromu $s 'obrazky/a.svg' '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 10"><title>T</title></svg>'
+            Add-SuborStromu $s 'README.md' "# Úvod`n`n``````n![x](obrazky/a.svg)`n```````n"
+            $r = Invoke-Kontrola $s
+            Assert-Rovna 1 $r.Kod 'kontrola: odkaz na obrázok len v bloku kódu -> exit 1'
+            Assert-Obsahuje $r.Vystup 'CHYBA obrázok obrazky/a\.svg je odkázaný' 'kontrola: výstup pomenuje obrázok odkázaný len z bloku kódu'
+        }
+        finally { Remove-Item -LiteralPath $s.Zaklad -Recurse -Force -ErrorAction SilentlyContinue }
+    },
+    { # kontrola: obrázok bez <title> sa hlási
+        $s = New-StromKontroly
+        try {
+            Add-SuborStromu $s 'obrazky/a.svg' '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 10"></svg>'
+            Add-SuborStromu $s 'README.md' "# Úvod`n`n![x](obrazky/a.svg)`n"
+            $r = Invoke-Kontrola $s
+            Assert-Rovna 1 $r.Kod 'kontrola: obrázok bez <title> -> exit 1'
+            Assert-Obsahuje $r.Vystup 'CHYBA obrázok obrazky/a\.svg má <title>' 'kontrola: výstup pomenuje obrázok bez <title>'
+        }
+        finally { Remove-Item -LiteralPath $s.Zaklad -Recurse -Force -ErrorAction SilentlyContinue }
+    },
+    { # kontrola: obrázok so <script> a zvlášť s <image> sa hlási
+        foreach ($pripad in @(
+                @{ Znacka = '<script>'; Vlozka = '<script>1</script>' },
+                @{ Znacka = '<image>'; Vlozka = '<image href="x.png"/>' })) {
+            $s = New-StromKontroly
+            try {
+                Add-SuborStromu $s 'obrazky/a.svg' ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 10"><title>T</title>' + $pripad.Vlozka + '</svg>')
+                Add-SuborStromu $s 'README.md' "# Úvod`n`n![x](obrazky/a.svg)`n"
+                $r = Invoke-Kontrola $s
+                Assert-Rovna 1 $r.Kod "kontrola: obrázok s $($pripad.Znacka) -> exit 1"
+                Assert-Obsahuje $r.Vystup "CHYBA obrázok obrazky/a\.svg neobsahuje $($pripad.Znacka)" "kontrola: výstup pomenuje obrázok s $($pripad.Znacka)"
+            }
+            finally { Remove-Item -LiteralPath $s.Zaklad -Recurse -Force -ErrorAction SilentlyContinue }
+        }
+    },
+    { # kontrola: obrázok s odkazom mimo repa (href s adresou a zvlášť url() s adresou) sa hlási
+        foreach ($pripad in @(
+                @{ Nazov = 'href s adresou'; Vlozka = '<a href="https://example.com/x"><text>x</text></a>' },
+                @{ Nazov = 'url() s adresou'; Vlozka = '<style>@font-face{font-family:x;src:url(//example.com/p.woff)}</style>' })) {
+            $s = New-StromKontroly
+            try {
+                Add-SuborStromu $s 'obrazky/a.svg' ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 10"><title>T</title>' + $pripad.Vlozka + '</svg>')
+                Add-SuborStromu $s 'README.md' "# Úvod`n`n![x](obrazky/a.svg)`n"
+                $r = Invoke-Kontrola $s
+                Assert-Rovna 1 $r.Kod "kontrola: obrázok s odkazom mimo repa ($($pripad.Nazov)) -> exit 1"
+                Assert-Obsahuje $r.Vystup 'CHYBA obrázok obrazky/a\.svg neodkazuje mimo repa' "kontrola: výstup pomenuje obrázok s odkazom mimo repa ($($pripad.Nazov))"
+            }
+            finally { Remove-Item -LiteralPath $s.Zaklad -Recurse -Force -ErrorAction SilentlyContinue }
+        }
+    },
     { # kontrola: zakázaný reťazec v docs/ sa hlási
         $s = New-StromKontroly
         try {

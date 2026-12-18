@@ -71,7 +71,8 @@ python -m pip install -e ".[test]"
 
 Claude Code potom spusti v tom istom termináli (krok 5), aby agent videl to isté `python`.
 
-**Keď nie:** `Activate.ps1` skončí chybou „running scripts is disabled“. Beží Windows PowerShell 5.1 namiesto PowerShellu 7. Spusti `pwsh` a krok zopakuj. Ak chyba ostane, povoľ skripty len pre tento terminál: `Set-ExecutionPolicy -Scope Process RemoteSigned`. Po zatvorení terminálu platí pôvodné nastavenie.
+> [!TIP]
+> **Keď nie:** `Activate.ps1` skončí chybou „running scripts is disabled“. Beží Windows PowerShell 5.1 namiesto PowerShellu 7. Spusti `pwsh` a krok zopakuj. Ak chyba ostane, povoľ skripty len pre tento terminál: `Set-ExecutionPolicy -Scope Process RemoteSigned`. Po zatvorení terminálu platí pôvodné nastavenie.
 
 ### 4. Nainštaluj plugin do cvičného projektu
 
@@ -109,7 +110,8 @@ Claude Code sa môže opýtať, či priečinku dôveruješ. Je to tvoja kópia, 
 
 Napíš `/tester` (cesta Všeobecný) alebo `/tester-rest` (cesta API) a pozri ponuku. Mala by obsahovať `zaved-projekt`, `novy-test`, `padnuty-test` a ďalšie skilly pluginu.
 
-**Keď nie:** ponuka je prázdna alebo skill chýba. Plugin nie je zapnutý alebo bol nainštalovaný, keď session už bežala. Napíš `/plugin` a skontroluj, že je plugin nainštalovaný a zapnutý. Potom session ukonči (`/exit`) a spusti `claude` znova.
+> [!TIP]
+> **Keď nie:** ponuka je prázdna alebo skill chýba. Plugin nie je zapnutý alebo bol nainštalovaný, keď session už bežala. Napíš `/plugin` a skontroluj, že je plugin nainštalovaný a zapnutý. Potom session ukonči (`/exit`) a spusti `claude` znova.
 
 ### Čo sa môže stať cestou
 
@@ -132,23 +134,73 @@ Cvičný projekt `pozicovna` je malý nástroj na evidenciu požičiavania nára
 /tester:zaved-projekt
 ```
 
-**Agent urobí:** najprv prečíta repo (README, `pyproject.toml`, testy, CI, `.gitignore`) a potom sa pýta po jednej otázke. K otázke ponúkne návrh z repa a ty ho potvrdíš alebo opravíš. Otázky idú po sekciách profilu v poradí z tabuľky. Na nástroje, ktoré projekt nemá (logy, bug tracker), sa spýta raz, a keď nie sú, zapíše to ako odpoveď. Na konci ukáže návrh celého profilu a zapíše ho až po tvojom súhlase. Profil je súbor `.claude/profil-projektu.md`, z ktorého ďalšie skilly čítajú, kde je zadanie, ako sa spúšťajú testy a kde je dôkaz pádu. Potom môže navrhnúť aj pravidlá do `settings.json`. Pre prvý projekt ich nepotrebuješ, môžeš ich odmietnuť: „nie, teraz nie“.
+**Agent urobí:** najprv prečíta repo (README, `pyproject.toml`, testy, CI, `.gitignore`) a potom sa pýta po jednej otázke. K otázke ponúkne návrh z repa a ty ho potvrdíš alebo opravíš. Otázky idú po sekciách profilu v poradí zo zoznamu. Na nástroje, ktoré projekt nemá (logy, bug tracker), sa spýta raz, a keď nie sú, zapíše to ako odpoveď. Na konci ukáže návrh celého profilu a zapíše ho až po tvojom súhlase. Profil je súbor `.claude/profil-projektu.md`, z ktorého ďalšie skilly čítajú, kde je zadanie, ako sa spúšťajú testy a kde je dôkaz pádu. Potom môže navrhnúť aj pravidlá do `settings.json`. Pre prvý projekt ich nepotrebuješ, môžeš ich odmietnuť: „nie, teraz nie“.
 
 Odpovede pre požičovňu:
 
-| Sekcia | Čo odpovedať |
-|---|---|
-| Zadanie | zdroj pravdy je `docs/poziadavky.md`; ID má tvar `POZ-NN`; test nesie ID v názve funkcie `test_pozNN_…`; súbor sa číta priamo |
-| Testy | `pytest`, Python; testy sú v `tests/` (`test_cli.py` cez príkazový riadok, `test_sklad.py` priamo na triede `Sklad`); názvy `test_pozNN_popis`; mŕtve adresáre žiadne; existujúci test sa hľadá podľa `test_pozNN` v `tests/` |
-| Spúšťanie | build `python -m pip install -e ".[test]"`; jeden test `python -m pytest -k poz03`; overenie bez behu `python -m pytest --collect-only`; izolovaný beh nie je, beží jeden beh naraz |
-| Dôkaz po behu | pri páde testu cez príkazový riadok `vysledky/zlyhania/<názov testu>.txt` (kód, stdout, stderr), súhrn behu `vysledky/junit.xml`; štart ďalšieho behu priečinok `vysledky/` zmaže; citlivé údaje žiadne |
-| Logy | súbor `logs/pozicovna.log`, číta sa priamo; v riadku je `beh=<identifikátor>` (`POZICOVNA_BEH`, inak náhodný); po 1 MB sa premenuje na `pozicovna.log.1` a starší sa zahodí |
-| Bug tracker | zatiaľ nemám |
-| CI a repozitár | GitHub, workflow `test` (`.github/workflows/test.yml`, beží `python -m pytest`); repozitár testov je ten istý ako kód; commit `typ: popis` (`feat`, `fix`, `test`, `docs`); pred merge pull request so zeleným `test` a jedným schválením; príkazový nástroj zatiaľ nemám |
-| Prostredia | len lokálne; dáta v `data/sklad.json`, prepíše ich `POZICOVNA_DATA`; testovacie identity `m01`, `m02`; rezervované a zakázané nič |
-| Pasce | každý beh zmaže `vysledky/` predošlého behu, takže dôkaz pádu treba odložiť skôr, než pustíš ďalší beh |
+<details open>
+<summary>Odpovede pre požičovňu (9 sekcií)</summary>
 
-Odpovede sú vyčítané z `README.md`, `pyproject.toml`, `tests/`, `.github/workflows/test.yml`, `.gitignore` a `src/pozicovna/zapis.py`. Väčšinu navrhne sám z repa, ostatné (napríklad `Pasce`, ktoré repo nehovorí) doplníš z tabuľky. Otázok je veľa: 2–4 na každú z deviatich sekcií, vždy po jednej.
+**Zadanie**
+
+- zdroj pravdy je `docs/poziadavky.md`
+- ID má tvar `POZ-NN`
+- test nesie ID v názve funkcie `test_pozNN_…`
+- súbor sa číta priamo
+
+**Testy**
+
+- `pytest`, Python
+- testy sú v `tests/` (`test_cli.py` cez príkazový riadok, `test_sklad.py` priamo na triede `Sklad`)
+- názvy `test_pozNN_popis`
+- mŕtve adresáre žiadne
+- existujúci test sa hľadá podľa `test_pozNN` v `tests/`
+
+**Spúšťanie**
+
+- build `python -m pip install -e ".[test]"`
+- jeden test `python -m pytest -k poz03`
+- overenie bez behu `python -m pytest --collect-only`
+- izolovaný beh nie je, beží jeden beh naraz
+
+**Dôkaz po behu**
+
+- pri páde testu cez príkazový riadok `vysledky/zlyhania/<názov testu>.txt` (kód, stdout, stderr), súhrn behu `vysledky/junit.xml`
+- štart ďalšieho behu priečinok `vysledky/` zmaže
+- citlivé údaje žiadne
+
+**Logy**
+
+- súbor `logs/pozicovna.log`, číta sa priamo
+- v riadku je `beh=<identifikátor>` (`POZICOVNA_BEH`, inak náhodný)
+- po 1 MB sa premenuje na `pozicovna.log.1` a starší sa zahodí
+
+**Bug tracker**
+
+- zatiaľ nemám
+
+**CI a repozitár**
+
+- GitHub, workflow `test` (`.github/workflows/test.yml`, beží `python -m pytest`)
+- repozitár testov je ten istý ako kód
+- commit `typ: popis` (`feat`, `fix`, `test`, `docs`)
+- pred merge pull request so zeleným `test` a jedným schválením
+- príkazový nástroj zatiaľ nemám
+
+**Prostredia**
+
+- len lokálne
+- dáta v `data/sklad.json`, prepíše ich `POZICOVNA_DATA`
+- testovacie identity `m01`, `m02`
+- rezervované a zakázané nič
+
+**Pasce**
+
+- každý beh zmaže `vysledky/` predošlého behu, takže dôkaz pádu treba odložiť skôr, než pustíš ďalší beh
+
+</details>
+
+Odpovede sú vyčítané z `README.md`, `pyproject.toml`, `tests/`, `.github/workflows/test.yml`, `.gitignore` a `src/pozicovna/zapis.py`. Väčšinu navrhne sám z repa, ostatné (napríklad `Pasce`, ktoré repo nehovorí) doplníš zo zoznamu. Otázok je veľa: 2–4 na každú z deviatich sekcií, vždy po jednej.
 
 Profil projektu je pamäť pre agenta. Keď sa v niektorej sekcii pri práci ukáže niečo nové, agent navrhne jej doplnenie a zapíše ho až po tvojom súhlase.
 
@@ -160,9 +212,10 @@ Test-Path .claude\profil-projektu.md
 
 Výsledok je `True`.
 
-**Keď nie:**
-
-- Agent sa pýta na premennú prostredia, ktorú nemáš. Pri požičovni ju netreba, má predvolenú hodnotu, odpovedz „predvolená“.
+> [!TIP]
+> **Keď nie:**
+>
+> - Agent sa pýta na premennú prostredia, ktorú nemáš. Pri požičovni ju netreba, má predvolenú hodnotu, odpovedz „predvolená“.
 
 ### Krok 2: spusti testy
 
@@ -176,7 +229,8 @@ Spusti testy a povedz mi výsledok.
 
 **Dobrý výsledok:** prejde všetkých 8 testov a nič nepadá. Po behu vznikne `vysledky/junit.xml` a `logs/pozicovna.log`.
 
-**Keď nie:** príkaz hlási, že `pytest` alebo `pozicovna` neexistuje. Claude Code beží v termináli bez aktivovaného prostredia. Ukonči `/exit`, aktivuj prostredie podľa kroku 3 spoločnej časti a spusti `claude` znova.
+> [!TIP]
+> **Keď nie:** príkaz hlási, že `pytest` alebo `pozicovna` neexistuje. Claude Code beží v termináli bez aktivovaného prostredia. Ukonči `/exit`, aktivuj prostredie podľa kroku 3 spoločnej časti a spusti `claude` znova.
 
 ### Krok 3: otestuj požiadavku skillom `novy-test`
 
@@ -200,7 +254,8 @@ Odpovedz napríklad „napíš nový test cez príkazový riadok“. Skill ďale
 
 Po zápise overí, že sa test nájde bez spustenia (`--collect-only`), a dá ti príkaz na beh. Test nespustí ani necommituje, beh je tvoje rozhodnutie.
 
-**Keď nie:** agent hlási, že profil chýba. Skill odporučí `/tester:zaved-projekt`: vráť sa ku kroku 1.
+> [!TIP]
+> **Keď nie:** agent hlási, že profil chýba. Skill odporučí `/tester:zaved-projekt`: vráť sa ku kroku 1.
 
 ### Na vlastnom projekte
 
@@ -220,21 +275,71 @@ Cvičný projekt `kurty-api` testuje REST API rezervácie kurtov. Zadanie je v `
 /tester-rest:zaved-projekt
 ```
 
-**Agent urobí:** najprv prečíta repo (README, `package.json`, `features/`, `.gitlab-ci.yml`, `.gitignore`) a potom sa pýta po jednej otázke s návrhom z repa, ktorý potvrdíš alebo opravíš. Otázky idú po sekciách profilu v poradí z tabuľky. Na nástroje, ktoré projekt nemá, sa spýta raz a odpoveď zapíše. Na konci ukáže návrh celého profilu a zapíše ho až po tvojom súhlase. Profil je súbor `.claude/profil-projektu.md`, z ktorého ďalšie skilly čítajú, kde je zadanie, ako sa spúšťajú testy a kde je dôkaz pádu. Potom môže navrhnúť aj pravidlá do `settings.json`. Pre prvý projekt ich nepotrebuješ, môžeš ich odmietnuť: „nie, teraz nie“.
+**Agent urobí:** najprv prečíta repo (README, `package.json`, `features/`, `.gitlab-ci.yml`, `.gitignore`) a potom sa pýta po jednej otázke s návrhom z repa, ktorý potvrdíš alebo opravíš. Otázky idú po sekciách profilu v poradí zo zoznamu. Na nástroje, ktoré projekt nemá, sa spýta raz a odpoveď zapíše. Na konci ukáže návrh celého profilu a zapíše ho až po tvojom súhlase. Profil je súbor `.claude/profil-projektu.md`, z ktorého ďalšie skilly čítajú, kde je zadanie, ako sa spúšťajú testy a kde je dôkaz pádu. Potom môže navrhnúť aj pravidlá do `settings.json`. Pre prvý projekt ich nepotrebuješ, môžeš ich odmietnuť: „nie, teraz nie“.
 
 Odpovede pre kurty:
 
-| Sekcia | Čo odpovedať |
-|---|---|
-| Zadanie | zdroj pravdy je `docs/pravidla-rezervacii.md`, kontrakt je `api/openapi.yaml`; ID má tvar `KUR-NN`; scenár nesie ID ako tag `@KUR-NN`; súbory sa čítajú priamo |
-| Testy | Cucumber (`cucumber-js`), Gherkin po slovensky (`# language: sk`); `features/` (scenáre v `features/rezervacie/`, kroky v `features/step_definitions/`, podpora v `features/support/`); mŕtve adresáre žiadne; existujúci test sa hľadá podľa `@KUR-NN` vo `features/` |
-| Spúšťanie | build `npm ci`; jeden test `npx cucumber-js --tags "@KUR-03"`; overenie bez behu `npx cucumber-js --dry-run`; izolovaný beh cez iný `REPORT_DIR` |
-| Dôkaz po behu | pri páde scenára `reports/zlyhania/<ID>_<názov scenára>.http` (všetky volania scenára, `Authorization` zamaskovaná); súhrn behu `reports/cucumber-report.json`; štart ďalšieho behu `reports/zlyhania/` zmaže; v CI žijú artefakty 7 dní |
-| Logy | zatiaľ nemám systém logov; korelačný identifikátor nesie hlavička odpovede `traceparent` |
-| Bug tracker | zatiaľ nemám |
-| CI a repozitár | GitLab CI, job `api-testy` v `.gitlab-ci.yml` (`npm ci`, `npx cucumber-js`, na merge request a plánovaný beh); repozitár testov je ten istý; Conventional Commits (`feat:`, `fix:`, `test:`, `docs:`, `chore:`); pred merge zelená pipeline a jedno schválenie; príkazový nástroj zatiaľ nemám |
-| Prostredia | prostredie `test` na `https://api.kurty.example/test`; adresu prepíše `KURTY_URL`; token `KURTY_TOKEN` si každý nastaví vo vlastnom termináli, v repe nie je; testovacie identity `clen-004` (člen) a `host-001` (hosť); rezervované a zakázané nič |
-| Pasce | štart behu zmaže `reports/zlyhania/`, takže dôkaz pádu treba odložiť skôr, než pustíš ďalší beh |
+<details open>
+<summary>Odpovede pre kurty (9 sekcií)</summary>
+
+**Zadanie**
+
+- zdroj pravdy je `docs/pravidla-rezervacii.md`, kontrakt je `api/openapi.yaml`
+- ID má tvar `KUR-NN`
+- scenár nesie ID ako tag `@KUR-NN`
+- súbory sa čítajú priamo
+
+**Testy**
+
+- Cucumber (`cucumber-js`), Gherkin po slovensky (`# language: sk`)
+- `features/` (scenáre v `features/rezervacie/`, kroky v `features/step_definitions/`, podpora v `features/support/`)
+- mŕtve adresáre žiadne
+- existujúci test sa hľadá podľa `@KUR-NN` vo `features/`
+
+**Spúšťanie**
+
+- build `npm ci`
+- jeden test `npx cucumber-js --tags "@KUR-03"`
+- overenie bez behu `npx cucumber-js --dry-run`
+- izolovaný beh cez iný `REPORT_DIR`
+
+**Dôkaz po behu**
+
+- pri páde scenára `reports/zlyhania/<ID>_<názov scenára>.http` (všetky volania scenára, `Authorization` zamaskovaná)
+- súhrn behu `reports/cucumber-report.json`
+- štart ďalšieho behu `reports/zlyhania/` zmaže
+- v CI žijú artefakty 7 dní
+
+**Logy**
+
+- zatiaľ nemám systém logov
+- korelačný identifikátor nesie hlavička odpovede `traceparent`
+
+**Bug tracker**
+
+- zatiaľ nemám
+
+**CI a repozitár**
+
+- GitLab CI, job `api-testy` v `.gitlab-ci.yml` (`npm ci`, `npx cucumber-js`, na merge request a plánovaný beh)
+- repozitár testov je ten istý
+- Conventional Commits (`feat:`, `fix:`, `test:`, `docs:`, `chore:`)
+- pred merge zelená pipeline a jedno schválenie
+- príkazový nástroj zatiaľ nemám
+
+**Prostredia**
+
+- prostredie `test` na `https://api.kurty.example/test`
+- adresu prepíše `KURTY_URL`
+- token `KURTY_TOKEN` si každý nastaví vo vlastnom termináli, v repe nie je
+- testovacie identity `clen-004` (člen) a `host-001` (hosť)
+- rezervované a zakázané nič
+
+**Pasce**
+
+- štart behu zmaže `reports/zlyhania/`, takže dôkaz pádu treba odložiť skôr, než pustíš ďalší beh
+
+</details>
 
 Odpovede sú vyčítané z `README.md`, `package.json`, `features/`, `.gitlab-ci.yml` a `docs/pravidla-rezervacii.md`. Skutočný server ani GitLab nepotrebuješ: ide len o text v profile.
 
@@ -246,9 +351,10 @@ Test-Path .claude\profil-projektu.md
 
 Výsledok je `True`.
 
-**Keď nie:**
-
-- Agent hlási, že premenná `KURTY_TOKEN` nie je nastavená. Pri cvičnom projekte je to správne: server neexistuje a token nemáš. Premennú nenastavuj.
+> [!TIP]
+> **Keď nie:**
+>
+> - Agent hlási, že premenná `KURTY_TOKEN` nie je nastavená. Pri cvičnom projekte je to správne: server neexistuje a token nemáš. Premennú nenastavuj.
 
 ### Krok 2: rozbor padnutého testu
 
@@ -266,7 +372,8 @@ V `reports/` je uložený výsledok behu, v ktorom padol scenár `KUR-03`: člen
 
 V reporte sú ešte dva padnuté scenáre (`KUR-05` a `KUR-06`). Teraz ich nechaj.
 
-**Keď nie:** agent chce test pustiť znova. Server neexistuje, pustenie nič nedá. Odpovedz, že dôkaz je v `reports/zlyhania/` a že sa nespúšťa.
+> [!TIP]
+> **Keď nie:** agent chce test pustiť znova. Server neexistuje, pustenie nič nedá. Odpovedz, že dôkaz je v `reports/zlyhania/` a že sa nespúšťa.
 
 ### Krok 3: návrh bugu nanečisto
 
@@ -280,7 +387,8 @@ V reporte sú ešte dva padnuté scenáre (`KUR-05` a `KUR-06`). Teraz ich necha
 
 **Dobrý výsledok:** v chate je text bugu s tým, čo prišlo (`500` `INTERNA_CHYBA`) a čo malo prísť podľa `KUR-03` (`422` `LIMIT_REZERVACII`). Hlavička `Authorization` v dôkaze je zamaskovaná. Agent netvrdí, že duplicitu overil.
 
-**Keď nie:** agent ponúkne zápis do Jiry. Tracker v profile nie je, preto odpovedz „nie“. Nastavenie trackera je v [`POKROCILY.md`](POKROCILY.md#len-pre-api).
+> [!TIP]
+> **Keď nie:** agent ponúkne zápis do Jiry. Tracker v profile nie je, preto odpovedz „nie“. Nastavenie trackera je v [`POKROCILY.md`](POKROCILY.md#len-pre-api).
 
 ### Na vlastnom projekte
 

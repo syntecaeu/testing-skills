@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 376" role="img" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">
+<title>Dlhá session: zápis a dve cesty ďalej</title>
+<desc>Keď kontext prekročí 125 tisíc tokenov, príde pripomienka. Skill zbal-session uloží zápis na disk. Z neho vedú dve cesty: „pokračuj v novej session“, keď stará session ešte beží, a „nájdi posledný zápis“, keď je stará session zavretá. Pri každej je, kde sa to píše a ako sa zápis nájde.</desc>
+<rect x="0" y="0" width="880" height="376" rx="14" fill="#091827"/>
+<text x="32" y="46" font-size="20" font-weight="600" fill="#E4EBF1">Dlhá session: zápis a dve cesty ďalej</text>
+
+<g>
+<rect x="32" y="70" width="240" height="64" rx="8" fill="#0E1F31" stroke="#23415C" stroke-width="1"/>
+<text x="48" y="96" font-size="16" font-weight="600" fill="#E4EBF1">pripomienka</text>
+<text x="48" y="120" font-size="14" fill="#8FA5B6">pri 125 tisíc tokenoch</text>
+<rect x="320" y="70" width="240" height="64" rx="8" fill="#132538"/>
+<text x="336" y="96" font-size="16" font-weight="600" fill="#74C3C3">zbal-session</text>
+<text x="336" y="120" font-size="14" fill="#8FA5B6">napíšem „zbaľ session“</text>
+<rect x="608" y="70" width="240" height="64" rx="8" fill="#0E1F31" stroke="#23415C" stroke-width="1"/>
+<text x="624" y="96" font-size="16" font-weight="600" fill="#E4EBF1">zápis na disku</text>
+<text x="624" y="120" font-size="14" fill="#8FA5B6">rozhodnutia aj s dôvodmi</text>
+</g>
+<g font-size="16" fill="#8FA5B6" text-anchor="middle">
+<text x="296" y="108">→</text>
+<text x="584" y="108">→</text>
+</g>
+
+<text x="32" y="166" font-size="14" fill="#8FA5B6">Dve cesty ďalej</text>
+<g stroke="#23415C" stroke-width="1" fill="none">
+<path d="M728 134 V162 H232 V190"/>
+<path d="M648 162 V190"/>
+</g>
+
+<rect x="32" y="190" width="400" height="154" rx="8" fill="#132538"/>
+<text x="48" y="220" font-size="16" font-weight="600" fill="#2E9BE0">„pokračuj v novej session“</text>
+<text x="48" y="250" font-size="14" fill="#8FA5B6">Kedy</text>
+<text x="188" y="250" font-size="14" fill="#E4EBF1">hneď, stará session ešte beží</text>
+<text x="48" y="274" font-size="14" fill="#8FA5B6">Kde to píšem</text>
+<text x="188" y="274" font-size="14" fill="#E4EBF1">v starej session</text>
+<text x="48" y="298" font-size="14" fill="#8FA5B6">Ako sa nájde zápis</text>
+<text x="188" y="298" font-size="14" fill="#E4EBF1">agent novú session spustí sám</text>
+<text x="188" y="318" font-size="14" fill="#E4EBF1">a zápis jej odovzdá</text>
+
+<rect x="448" y="190" width="400" height="154" rx="8" fill="#132538"/>
+<text x="464" y="220" font-size="16" font-weight="600" fill="#74C3C3">„nájdi posledný zápis“</text>
+<text x="464" y="250" font-size="14" fill="#8FA5B6">Kedy</text>
+<text x="604" y="250" font-size="14" fill="#E4EBF1">neskôr, stará session je zavretá</text>
+<text x="464" y="274" font-size="14" fill="#8FA5B6">Kde to píšem</text>
+<text x="604" y="274" font-size="14" fill="#E4EBF1">v novej session</text>
+<text x="464" y="298" font-size="14" fill="#8FA5B6">Ako sa nájde zápis</text>
+<text x="604" y="298" font-size="14" fill="#E4EBF1">agent ponúkne posledné zápisy,</text>
+<text x="604" y="318" font-size="14" fill="#E4EBF1">vyberiem číslo</text>
+</svg>

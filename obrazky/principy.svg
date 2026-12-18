@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 490" role="img" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">
+<title>Osem princípov</title>
+<desc>Osem princípov práce s AI agentom v testovaní: 1 token je heslo, 2 pravidlo do CLAUDE.md a postup do skillu, 3 malý kontext, 4 zdroj pravdy je zadanie, 5 kontrola vstupu pred testom, 6 najprv odlož dôkaz, 7 kandidáta na duplicitu prečítaj celého, 8 mechanizmus hore.</desc>
+<rect x="0" y="0" width="880" height="490" rx="14" fill="#091827"/>
+<text x="32" y="46" font-size="20" font-weight="600" fill="#E4EBF1">Princípy</text>
+
+<g>
+<rect x="32" y="70" width="400" height="88" rx="8" fill="#132538"/>
+<text x="48" y="103" font-size="22" font-weight="600" fill="#74C3C3">1</text>
+<text x="80" y="100" font-size="16" font-weight="600" fill="#E4EBF1">Token je heslo</text>
+<text x="80" y="124" font-size="14" fill="#8FA5B6">patrí len do premennej prostredia</text>
+
+<rect x="448" y="70" width="400" height="88" rx="8" fill="#132538"/>
+<text x="464" y="103" font-size="22" font-weight="600" fill="#74C3C3">2</text>
+<text x="496" y="100" font-size="16" font-weight="600" fill="#E4EBF1">Pravidlo do CLAUDE.md, postup do skillu</text>
+<text x="496" y="124" font-size="14" fill="#8FA5B6">práva podľa vratnosti</text>
+
+<rect x="32" y="170" width="400" height="88" rx="8" fill="#132538"/>
+<text x="48" y="203" font-size="22" font-weight="600" fill="#74C3C3">3</text>
+<text x="80" y="200" font-size="16" font-weight="600" fill="#E4EBF1">Malý kontext</text>
+<text x="80" y="224" font-size="14" fill="#8FA5B6">hľadaj pred čítaním, nová téma = nová session,</text>
+<text x="80" y="244" font-size="14" fill="#8FA5B6">dlhú zbaľ</text>
+
+<rect x="448" y="170" width="400" height="88" rx="8" fill="#132538"/>
+<text x="464" y="203" font-size="22" font-weight="600" fill="#2E9BE0">4</text>
+<text x="496" y="200" font-size="16" font-weight="600" fill="#E4EBF1">Zdroj pravdy je zadanie</text>
+<text x="496" y="224" font-size="14" fill="#8FA5B6">očakávanie sa neprepisuje na nameranú hodnotu</text>
+
+<rect x="32" y="270" width="400" height="88" rx="8" fill="#132538"/>
+<text x="48" y="303" font-size="22" font-weight="600" fill="#2E9BE0">5</text>
+<text x="80" y="300" font-size="16" font-weight="600" fill="#E4EBF1">Kontrola vstupu pred testom</text>
+<text x="80" y="324" font-size="14" fill="#8FA5B6">očakávaj vlastnosť, nie odpísanú hodnotu</text>
+
+<rect x="448" y="270" width="400" height="88" rx="8" fill="#132538"/>
+<text x="464" y="303" font-size="22" font-weight="600" fill="#2E9BE0">6</text>
+<text x="496" y="300" font-size="16" font-weight="600" fill="#E4EBF1">Najprv odlož dôkaz</text>
+<text x="496" y="324" font-size="14" fill="#8FA5B6">potom overuj od najlacnejšieho</text>
+
+<rect x="32" y="370" width="400" height="88" rx="8" fill="#132538"/>
+<text x="48" y="403" font-size="22" font-weight="600" fill="#F69225">7</text>
+<text x="80" y="400" font-size="16" font-weight="600" fill="#E4EBF1">Kandidáta na duplicitu prečítaj celého</text>
+<text x="80" y="424" font-size="14" fill="#8FA5B6">nie len názov</text>
+
+<rect x="448" y="370" width="400" height="88" rx="8" fill="#132538"/>
+<text x="464" y="403" font-size="22" font-weight="600" fill="#F69225">8</text>
+<text x="496" y="400" font-size="16" font-weight="600" fill="#E4EBF1">Mechanizmus hore</text>
+<text x="496" y="424" font-size="14" fill="#8FA5B6">komponent hovorí, kam oprava patrí</text>
+</g>
+</svg>
